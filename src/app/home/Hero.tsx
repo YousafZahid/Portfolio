@@ -1,122 +1,121 @@
 import Image from "next/image";
-import Link from "next/link";
-import { clients, contact, positioning } from "../content";
+import Pixel from "../components/Pixel";
+import { YOUSAF } from "../components/pixelWords";
+import LocalTime from "../components/LocalTime";
+import { Btn } from "../components/ui";
+import { clients, contact } from "../content";
+import HeroCarousel from "./HeroCarousel";
 
-type Card =
-  | { kind: "shot"; src: string; label: string }
-  | { kind: "poster"; tone: "ink" | "orange" | "paper"; lines: string[]; small: string };
+// Hero proportions measured from reference 8 at 1440: the stage is ~74vw tall, hairlines at the gutters, 26.5% and
+// 74.5%, the pixel wordmark across 34-52% of the height, the headline from 58%, the product card on the right rail.
+const rails = ["left-[var(--gutter)]", "left-[26.5%]", "left-[74.5%]", "right-[var(--gutter)]"];
 
-// Real screenshots of his products between poster cards that carry his own positioning. The centre card is the 3x.
-const cards: Card[] = [
-  { kind: "shot", src: "/projects/sync/main.png", label: "Sync" },
-  { kind: "poster", tone: "ink", lines: ["Own the", "product.", "Grow the", "numbers."], small: "How I work" },
-  { kind: "shot", src: "/projects/ilmvault/main.png", label: "ilmVault for Institutions" },
-  { kind: "shot", src: "/projects/transword/main.png", label: "TransWord" },
-  { kind: "poster", tone: "orange", lines: ["3x", "revenue"], small: "TransWord, while I led development" },
-  { kind: "shot", src: "/projects/rislix/main.png", label: "Rislix" },
-  { kind: "poster", tone: "ink", lines: ["Sole", "developer", "of four", "products."], small: "HullaWave, Kahlo, ilmVault for Institutions, Rislix" },
-  { kind: "shot", src: "/projects/8x-scout/main.png", label: "8x Scout" },
-  { kind: "poster", tone: "paper", lines: ["New", "codebase.", "Shipping", "in days."], small: "Kahlo: taken over and rebuilt in two weeks" },
+const head = [
+  { text: "Own the", indent: "" },
+  { text: "product. Grow the", indent: "md:pl-[10.4%]" },
+  { text: "numbers.", indent: "pl-[4%] md:pl-[4.2%]", lime: true },
 ];
 
-const name = "Yousaf Zahid";
-
-function NameLine({ text, start }: { text: string; start: number }) {
-  return (
-    <>
-      {text.split("").map((ch, i) => (
-        <span key={i} className="name-mask">
-          <span className="name-letter" style={{ ["--i" as string]: start + i }}>
-            {ch === " " ? " " : ch}
-          </span>
-        </span>
-      ))}
-    </>
-  );
-}
-
 export default function Hero() {
-  const [first, last] = name.split(" ");
   return (
-    <section className="relative overflow-hidden pt-24 md:pt-28" aria-label="Introduction">
-      <div className="wrap">
-        <h1 className="display whitespace-nowrap text-[30.5vw] md:text-[17.6vw] xl:text-[min(17.6vw,252px)] leading-[0.82]">
-          <span className="block md:inline">
-            <NameLine text={first} start={0} />
-          </span>
-          <span className="hidden md:inline">
-            <NameLine text={" "} start={6} />
-          </span>
-          <span className="block md:inline">
-            <NameLine text={last} start={7} />
-          </span>
-          <span className="sr-only">, full stack developer</span>
-        </h1>
-        <div className="fade-in mt-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[var(--muted)]" style={{ ["--d" as string]: "650ms" }}>
-          <span>Full stack developer, Lahore. Python and React.</span>
-          <span className="flex items-center gap-2 md:hidden">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Available for work
-          </span>
-          <span className="hidden md:inline">(2024 to now)</span>
+    <section className="field-dark relative overflow-hidden" aria-label="Introduction">
+      <div className="frame relative flex min-h-[100svh] flex-col md:block md:h-[max(720px,min(74vw,100svh))] md:min-h-0">
+        {/* hairline rails */}
+        {rails.map((r, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className={`absolute top-0 bottom-0 w-px bg-white/[0.07] ${r} ${i === 1 || i === 2 ? "hidden md:block" : ""}`}
+          />
+        ))}
+
+        {/* top captions */}
+        <div className="wrap relative z-20 mt-[92px] grid grid-cols-2 gap-4 md:absolute md:inset-x-0 md:top-[21%] md:mt-0 md:block">
+          <p
+            className="mono rise-in text-[13px] leading-[1.5] text-white/90 md:absolute md:left-[var(--gutter)] md:text-[15px]"
+            style={{ ["--d" as string]: "500ms" }}
+          >
+            <span className="block">Full stack developer.</span>
+            <span className="block">Python and React.</span>
+            <span className="block">Lahore, open to remote.</span>
+          </p>
+          <div
+            className="mono rise-in text-right text-[13px] leading-[1.5] text-white/90 md:absolute md:left-[74.5%] md:text-left md:text-[15px]"
+            style={{ ["--d" as string]: "600ms" }}
+          >
+            <LocalTime />
+          </div>
+        </div>
+
+        {/* the pixel wordmark, behind the portrait */}
+        <div className="relative z-0 mt-6 md:absolute md:inset-x-0 md:top-[34%] md:mt-0">
+          <div className="hero-word pl-[var(--gutter)]">
+            <Pixel
+              word={YOUSAF}
+              id="hero-word"
+              label="Yousaf"
+              className="pix-render block h-[11.5vw] w-auto max-w-none md:h-[min(10.4vw,150px)]"
+            />
+          </div>
+        </div>
+
+        {/* portrait slot: public/portrait.jpg, graded to black and white whatever photo goes there */}
+        <div className="hero-portrait pointer-events-none absolute left-1/2 top-[120px] z-10 w-[80vw] -translate-x-1/2 md:top-[17%] md:w-[min(46vw,640px)]">
+          <div className="portrait-in relative aspect-[4/5] [mask-image:radial-gradient(46%_50%_at_50%_44%,#000_40%,transparent_88%)]">
+            <Image src="/portrait.jpg" alt="" fill priority sizes="(min-width: 768px) 46vw, 88vw" className="object-cover grayscale contrast-[1.1]" />
+            {/* the lime band across the eyes, cut in pixel steps */}
+            <span
+              aria-hidden="true"
+              className="absolute left-[36%] top-[28%] h-[5%] w-[29%] bg-[var(--lime)]"
+              style={{ clipPath: "polygon(0 18%, 8% 18%, 8% 0, 74% 0, 74% 12%, 100% 12%, 100% 70%, 92% 70%, 92% 100%, 22% 100%, 22% 84%, 0 84%)" }}
+            />
+          </div>
+        </div>
+
+        {/* headline */}
+        <div className="wrap relative z-20 mt-auto pt-[52vw] md:absolute md:inset-x-0 md:top-[58%] md:mt-0 md:pt-0">
+          <h1 className="display text-[10vw] leading-[0.86] tracking-[-0.045em] md:text-[min(5.4vw,78px)]">
+            <span className="sr-only">Yousaf Zahid, full stack developer. </span>
+            {head.map((l, i) => (
+              <span key={i} className={`line-mask ${l.indent}`}>
+                <span className={`line-in ${l.lime ? "lime" : ""}`} style={{ ["--d" as string]: `${350 + i * 110}ms` }}>
+                  {l.text}
+                  {l.lime && <span className="caret" aria-hidden="true" />}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-9 md:grid md:grid-cols-[calc(26.5vw_-_var(--gutter))_auto] md:gap-0 min-[1400px]:grid-cols-[291px_auto]">
+            <span className="rise-in text-[15px] md:text-[17px]" style={{ ["--d" as string]: "800ms" }}>
+              <span className="lime">©</span> 2024 to now
+            </span>
+            <div className="rise-in flex flex-wrap gap-3" style={{ ["--d" as string]: "850ms" }}>
+              <Btn href="#contact">Let&apos;s talk</Btn>
+              <Btn href={contact.cv} download>
+                CV
+              </Btn>
+            </div>
+          </div>
+        </div>
+
+        {/* right rail card */}
+        <div className="relative z-20 mt-10 px-[var(--gutter)] pb-10 md:absolute md:left-[74.5%] md:right-0 md:top-[58.5%] md:mt-0 md:pb-0 md:pl-0">
+          <div className="rise-in" style={{ ["--d" as string]: "950ms" }}>
+            <HeroCarousel />
+          </div>
         </div>
       </div>
 
-      {/* the arc */}
-      <div className="arc-stage relative mt-10 md:mt-14 h-[300px] md:h-[440px] overflow-hidden fade-in" style={{ ["--d" as string]: "450ms" }}>
-        <div className="arc-ring h-full [--r:600px] md:[--r:1000px]">
-          {cards.map((c, i) => {
-            const k = i - (cards.length - 1) / 2;
-            return (
-              <div
-                key={i}
-                className="arc-card w-[180px] h-[230px] md:w-[300px] md:h-[380px] overflow-hidden rounded-[4px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"
-                style={{ ["--k" as string]: k }}
-              >
-                {c.kind === "shot" ? (
-                  <div className="relative h-full w-full bg-[var(--paper-3)]">
-                    <Image src={c.src} alt={c.label} fill sizes="300px" className="object-cover object-left-top" priority={Math.abs(i - 4) < 2} />
-                    <span className="absolute bottom-2 left-2 rounded-[3px] bg-[var(--paper)] px-2 py-1 text-[11px] font-medium">{c.label}</span>
-                  </div>
-                ) : (
-                  <div
-                    className={`flex h-full w-full flex-col justify-between p-4 md:p-6 ${
-                      c.tone === "ink" ? "ink-field" : c.tone === "orange" ? "bg-[var(--orange)] text-[var(--ink)]" : "bg-[#f7f7f5] text-[var(--ink)]"
-                    }`}
-                  >
-                    <p className={`display ${c.lines.length > 2 ? "text-[30px] md:text-[52px]" : "text-[46px] md:text-[84px]"}`}>
-                      {c.lines.map((l) => (
-                        <span key={l} className="block">{l}</span>
-                      ))}
-                    </p>
-                    <p className="text-[10px] md:text-[12px] leading-snug opacity-75">{c.small}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="wrap mt-8 md:mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <p className="fade-in max-w-[420px] text-[15px] leading-relaxed" style={{ ["--d" as string]: "800ms" }}>
-          {positioning.lead} {positioning.body}
-        </p>
-        <div className="fade-in flex flex-wrap gap-3" style={{ ["--d" as string]: "900ms" }}>
-          <Link href="#work" className="btn-ink">See the work</Link>
-          <a href={contact.cv} download className="btn-line">Download CV</a>
-        </div>
-      </div>
-
-      {/* clients, set the way the reference sets its logo row: each name in its own voice */}
-      <div className="mt-14 md:mt-20 border-y border-[var(--line)] py-5 overflow-hidden" aria-label="Clients">
+      {/* clients and teams, a slow ticker on the hero's base */}
+      <div className="relative z-20 overflow-hidden border-y border-white/10 bg-[rgba(13,13,13,0.85)] py-4" aria-label="Clients and teams">
         <div className="marquee flex w-max items-center">
           {[0, 1].map((dup) => (
-            <ul key={dup} className="flex shrink-0 items-center gap-14 pr-14 md:gap-24 md:pr-24" aria-hidden={dup === 1}>
-              <li className="tag shrink-0">(clients and teams)</li>
-              {clients.map((c, i) => (
-                <li key={c} className={`shrink-0 whitespace-nowrap text-[var(--ink-3)] ${clientStyle[i % clientStyle.length]}`}>
-                  {c}
+            <ul key={dup} className="flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16" aria-hidden={dup === 1}>
+              <li className="mono shrink-0 text-[13px] text-[var(--muted)]">Clients and teams</li>
+              {[...clients, ...clients].map((c, i) => (
+                <li key={`${c}-${i}`} className="flex shrink-0 items-center gap-10 md:gap-16">
+                  <span className="display text-[22px] text-white/85 md:text-[26px]">{c}</span>
+                  <span className="h-2 w-2 bg-[var(--lime)]" aria-hidden="true" />
                 </li>
               ))}
             </ul>
@@ -126,12 +125,3 @@ export default function Hero() {
     </section>
   );
 }
-
-const clientStyle = [
-  "font-serif italic text-[22px]",
-  "display text-[26px]",
-  "font-mono uppercase tracking-[0.2em] text-[13px]",
-  "font-semibold text-[19px] tracking-tight",
-  "font-serif text-[21px]",
-  "display text-[24px] tracking-wide",
-];

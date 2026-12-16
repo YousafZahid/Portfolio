@@ -14,13 +14,13 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#eeeeec",
+          background: "#0d0d0d",
           padding: "64px 72px",
           fontFamily: "sans-serif",
-          color: "#0a0a0a",
+          color: "#f2f2f2",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#5c5c58" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#a6a6a6" }}>
           <span>Full stack developer</span>
           <span>yousafz.com</span>
         </div>
@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             Sole developer of four products. Lead developer on a translation platform whose revenue grew 3x.
           </div>
         </div>
-        <div style={{ display: "flex", height: 10, background: "#e65018", width: 220 }} />
+        <div style={{ display: "flex", height: 10, background: "#daff00", width: 220 }} />
       </div>
     ),
     { ...size }

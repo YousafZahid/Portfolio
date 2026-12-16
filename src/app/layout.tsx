@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Anton, Inter } from "next/font/google";
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
+// Archivo's width axis gives the heavy condensed display cut the reference uses (set at wdth 62).
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-azure-three-42.vercel.app"),
@@ -36,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
-      <body className="paper min-h-screen antialiased">
+    <html lang="en" className={`${archivo.variable} ${inter.variable} ${mono.variable}`}>
+      <body className="ground min-h-screen antialiased">
         <Navbar />
         {children}
         <Analytics />

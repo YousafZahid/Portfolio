@@ -1,227 +1,267 @@
 @import "tailwindcss";
 
-/* Measured from the pinned reference (Linda, case-study editorial): paper, ink, one orange. */
+/* Measured from reference 8 (black-and-white photo, neon lime, heavy condensed type):
+   field #0d0d0d, panels #1a1a1a, buttons #2b2b2b, grey stage #4b4948 to #6a6a68, lime #daff00. */
 :root {
-  --paper: #eeeeec;
-  --paper-2: #e4e4e2;
-  --paper-3: #d9d9d6;
-  --ink: #0a0a0a;
-  --ink-2: #161616;
-  --ink-3: #252525;
-  --muted: #5c5c58;
-  --muted-2: #8a8a85;
-  --line: rgba(10, 10, 10, 0.12);
-  --line-strong: rgba(10, 10, 10, 0.24);
-  --orange: #e65018;
-  --orange-ink: #c9420f;
+  --bg: #0d0d0d;
+  --bg-2: #111111;
+  --panel: #1a1a1a;
+  --panel-2: #222222;
+  --btn: #2b2b2b;
+  --btn-2: #3a3a3a;
+  --text: #f2f2f2;
+  --muted: #a6a6a6;
+  --muted-2: #6f6f6f;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --lime: #daff00;
+  --lime-deep: #181b0c;
   --gutter: 20px;
+  --cut: 28px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (min-width: 768px) {
-  :root { --gutter: 40px; }
+  :root { --gutter: 32px; --cut: 40px; }
+}
+@media (min-width: 1100px) {
+  :root { --gutter: 80px; }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-paper-3: var(--paper-3);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-lime: var(--lime);
   --color-muted: var(--muted);
-  --color-muted-2: var(--muted-2);
-  --color-line: var(--line);
-  --color-orange: var(--orange);
-  --font-display: var(--font-anton), "Anton", "Impact", sans-serif;
+  --font-display: var(--font-archivo), "Archivo", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-html { background: var(--paper); }
+html { background: var(--bg); color-scheme: dark; overflow-x: clip; }
 body {
   font-family: var(--font-sans);
-  background: var(--paper);
-  color: var(--ink);
-  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Backgrounds are never plain: a baked grain tile painted once with the page, no per-frame blending. */
-.paper {
-  background-color: var(--paper);
-  background-image: url("/img/grain.png");
+/* Backgrounds are never plain: baked grain over the field, painted once. */
+.ground {
+  background-color: var(--bg);
+  background-image: url("/img/grain-light.png");
   background-size: 160px 160px;
 }
-.ink-field {
-  background-color: var(--ink);
-  background-image: url("/img/grain-light.png"), radial-gradient(80% 60% at 85% 0%, rgba(230, 80, 24, 0.16), transparent 70%);
+.field-dark {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(13, 13, 13, 0.25) 0%, rgba(13, 13, 13, 0.55) 70%, var(--bg) 100%),
+    url("/img/grain-light.png"),
+    url("/img/field-dark.jpg");
+  background-size: 100% 100%, 160px 160px, cover;
+  background-position: center, 0 0, center;
+}
+.field-grey {
+  background-color: #4b4948;
+  background-image:
+    linear-gradient(180deg, rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.5)),
+    url("/img/grain-light.png"),
+    url("/img/field-grey.jpg");
+  background-size: 100% 100%, 160px 160px, cover;
+  background-position: center, 0 0, center;
+}
+/* Diagonal hairline texture, as on the reference's dark panels. */
+.hatch {
+  background-color: var(--bg-2);
+  background-image:
+    url("/img/grain-light.png"),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px);
+  background-size: 160px 160px, auto;
+}
+.panel {
+  background-color: var(--panel);
+  background-image: url("/img/grain-light.png"), linear-gradient(160deg, rgba(255, 255, 255, 0.035), transparent 55%);
   background-size: 160px 160px, 100% 100%;
-  color: var(--paper);
 }
 
+/* One centred column for all content (1240px of content plus the gutters); only backgrounds run full bleed. */
+.frame { width: 100%; max-width: calc(1240px + 2 * var(--gutter)); margin-inline: auto; }
 .wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(1240px + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-/* The display face: ultra-condensed, heavy, set in capitals like the reference. Source copy stays sentence case. */
+/* Heavy condensed display, capitals by CSS; the copy itself stays sentence case. */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-stretch: 62%;
+  font-weight: 800;
   text-transform: uppercase;
   line-height: 0.86;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.035em;
 }
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.lime { color: var(--lime); }
+.dim { color: var(--muted); }
 
-/* Small parenthesised labels, the reference's "(intro)" */
-.tag {
-  font-size: 12px;
-  color: var(--muted-2);
-  letter-spacing: 0;
-}
+/* The reference's signature: panels with the top-left corner cut. */
+.cut { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+.cut-sm { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px); }
 
-.hl { color: var(--orange); }
-.dim { color: var(--muted-2); }
-
-.btn-ink {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 20px; border-radius: 6px;
-  background: var(--ink); color: var(--paper);
-  font-size: 14px; font-weight: 600;
-  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s;
+/* Buttons: grey slab, lime arrow square. The reference's buttons carry arrows, so these do too. */
+.btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  height: 46px; padding: 0 5px 0 18px;
+  background: var(--btn); color: var(--text);
+  font-family: var(--font-display); font-stretch: 100%; font-weight: 700;
+  font-size: 13px; text-transform: uppercase; letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background-color 0.25s, transform 0.25s var(--ease-out-expo);
 }
-.btn-ink:hover { background: var(--ink-3); transform: translateY(-2px); }
-.btn-line {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 20px; border-radius: 6px;
-  border: 1px solid var(--line-strong); color: var(--ink);
-  font-size: 14px; font-weight: 600;
-  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s;
+.btn .sq {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  background: var(--btn-2); color: var(--lime);
+  transition: background-color 0.25s, color 0.25s;
 }
-.btn-line:hover { background: rgba(10, 10, 10, 0.05); transform: translateY(-2px); }
-.btn-paper {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 20px; border-radius: 6px;
-  background: var(--paper); color: var(--ink);
-  font-size: 14px; font-weight: 600;
-  transition: transform 0.2s var(--ease-out-expo);
-}
-.btn-paper:hover { transform: translateY(-2px); }
+.btn:hover { background: #333; }
+.btn:hover .sq { background: var(--lime); color: #0d0d0d; }
+.btn-lime { background: var(--lime); color: #0d0d0d; box-shadow: none; }
+.btn-lime .sq { background: #0d0d0d; color: var(--lime); }
+.btn-lime:hover { background: #e6ff4d; }
+.btn-lime:hover .sq { background: #0d0d0d; color: var(--lime); }
+.btn .sq svg { transition: transform 0.35s var(--ease-out-expo); }
+.btn:hover .sq svg { transform: translate3d(2px, -2px, 0); }
 a:active, button:active { transform: scale(0.975); }
+
+.tagbox {
+  display: inline-block; padding: 2px 7px;
+  background: var(--text); color: #0d0d0d;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+}
 
 .link-u {
   background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
+  background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
   padding-bottom: 2px;
 }
 
-::selection { background: var(--orange); color: var(--paper); }
+::selection { background: var(--lime); color: #0d0d0d; }
 input:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
+/* Screenshots sit in the palette: graded black and white, colour arrives on hover.
+   Two stacked layers so the change is an opacity fade, not a repainting filter. */
+.shot { overflow: hidden; background: #161616; }
+.shot .bw { filter: grayscale(1) contrast(1.08) brightness(0.86); }
+.shot .co { opacity: 0; transition: opacity 0.6s var(--ease-out-expo); }
+.group:hover .shot .co, .shot:hover .co, .group:focus-visible .shot .co { opacity: 1; }
+@media (hover: none) { .shot .co { opacity: 1; } }
+
 /* ---------- hero ---------- */
+.rise-in { animation: rise-in 1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.05em; margin-bottom: -0.05em; }
+.line-in { display: block; animation: line-in 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@keyframes line-in { from { transform: translate3d(0, 105%, 0); } }
 
-/* Each letter of the name rises out of its own mask once, on load. */
-.name-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-top: 0.04em; }
-.name-letter {
-  display: inline-block;
-  animation: letter-rise 1.1s var(--ease-out-expo) both;
-  animation-delay: calc(var(--i) * 45ms + 120ms);
-}
-@keyframes letter-rise {
-  from { transform: translate3d(0, 105%, 0); }
-}
-.fade-in {
-  animation: fade-in 0.9s var(--ease-out-expo) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes fade-in {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); }
-}
+/* The pixel wordmark renders in, left to right, in hard steps like a screen drawing it. */
+.pix-render { animation: pix-render 0.9s steps(14, end) both; animation-delay: var(--d, 200ms); }
+@keyframes pix-render { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* The curved row of cards under the name: a concave arc that turns slowly as the page scrolls. */
-.arc-stage { perspective: 1500px; perspective-origin: 50% 40%; }
-.arc-ring {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: translateZ(var(--r)) rotateY(var(--spin, 0deg));
-}
-.arc-card {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  /* 19deg between cards keeps a card's width plus a gap at both ring sizes (180px on 600, 300px on 1000) */
-  transform: translateX(-50%) rotateY(calc(var(--k) * 19deg)) translateZ(calc(var(--r) * -1));
-  backface-visibility: hidden;
-}
+.portrait-in { animation: portrait-in 1.4s var(--ease-out-expo) both; animation-delay: 120ms; }
+@keyframes portrait-in { from { opacity: 0; transform: scale(1.05); } }
 
-/* Clients drift past. */
-.marquee { animation: marquee 40s linear infinite; }
+/* Terminal caret after the last word. */
+.caret {
+  display: inline-block; width: 0.4em; height: 0.72em; margin-left: 0.08em;
+  background: var(--lime); vertical-align: baseline;
+  animation: caret 1.05s steps(1, end) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+.marquee { animation: marquee 42s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-/* ---------- scroll-linked reveals (compositor only, rewind on the way up) ---------- */
+/* ---------- scroll-linked reveals (compositor only, they rewind on the way up) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     [data-reveal] {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
-      animation-range: entry calc(var(--r, 0) * 1%) entry calc(70% + var(--r, 0) * 1%);
+      animation-range: entry calc(var(--r, 0) * 1%) entry calc(75% + var(--r, 0) * 1%);
     }
     [data-reveal="rise"] { animation-name: reveal-rise; }
+    [data-reveal="panel"] { animation-name: reveal-panel; animation-range: entry calc(var(--r, 0) * 1%) cover calc(28% + var(--r, 0) * 1%); }
     [data-reveal="slide"] { animation-name: reveal-slide; }
-    [data-reveal="line"] { animation-name: reveal-line; transform-origin: left; animation-range: entry 0% cover 35%; }
-    [data-reveal="frame"] { animation-name: reveal-frame; animation-range: entry 0% cover 40%; }
-    [data-reveal="frame"] .frame-img {
-      animation: reveal-drift linear both;
+    [data-reveal="line"] { animation-name: reveal-line; transform-origin: left; animation-range: entry 0% cover 30%; }
+    [data-reveal="lines"] .line-mask > span {
+      display: block;
+      animation: reveal-line-up linear both;
       animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+      animation-range: entry calc(10% + var(--l, 0) * 6%) cover calc(26% + var(--l, 0) * 6%);
     }
-    [data-reveal="sheet"] { animation-name: reveal-sheet; animation-range: entry 0% entry 80%; transform-origin: 50% 0%; }
-    [data-reveal="climb"] { animation-name: reveal-climb; animation-range: entry 0% entry 100%; }
-    [data-reveal="big"] { animation-name: reveal-big; animation-range: entry 10% cover 40%; }
-    [data-reveal="words"] > span > span {
-      display: inline-block;
-      animation: reveal-word linear both;
-      animation-timeline: view();
-      animation-range: entry calc(5% + var(--w, 0) * 1.2%) cover calc(22% + var(--w, 0) * 1.2%);
-    }
-    .arc-ring {
-      animation: arc-spin linear both;
+    [data-reveal="pix"] { animation-name: reveal-pix; animation-timing-function: steps(14, end); animation-range: entry 10% cover 35%; }
+    /* the footer wordmark ends the page, so its range ends in entry (always reachable) */
+    [data-reveal="pix-end"] { animation-name: reveal-pix; animation-timing-function: steps(14, end); animation-range: entry 0% entry 90%; }
+    .hero-word {
+      animation: hero-word linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 120svh;
+      animation-range: 0 100svh;
+    }
+    .hero-portrait {
+      animation: hero-portrait linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
     }
   }
 }
-@keyframes reveal-rise { from { opacity: 0; transform: translate3d(0, 48px, 0); } }
-@keyframes reveal-slide { from { opacity: 0; transform: translate3d(-56px, 0, 0); } }
+@keyframes reveal-rise { from { opacity: 0; transform: translate3d(0, 40px, 0); } }
+@keyframes reveal-panel {
+  from { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
+  to { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+}
+@keyframes reveal-slide { from { opacity: 0; transform: translate3d(-40px, 0, 0); } }
 @keyframes reveal-line { from { transform: scaleX(0); } }
-@keyframes reveal-frame { from { opacity: 0.2; transform: translate3d(0, 64px, 0) scale(0.96); } }
-@keyframes reveal-drift {
-  from { transform: scale(1.1) translate3d(0, -3%, 0); }
-  to { transform: scale(1.02) translate3d(0, 3%, 0); }
-}
-@keyframes reveal-sheet { from { transform: translate3d(0, 120px, 0) scale(0.94); } }
-@keyframes reveal-climb { from { transform: translate3d(0, 85%, 0); } }
-@keyframes reveal-big { from { opacity: 0; transform: translate3d(0, 0.18em, 0) scale(0.9); transform-origin: left bottom; } }
-@keyframes reveal-word { from { opacity: 0; transform: translate3d(0, 0.5em, 0); } }
-@keyframes arc-spin {
-  from { transform: translateZ(var(--r)) rotateY(0deg); }
-  to { transform: translateZ(var(--r)) rotateY(-8deg); }
-}
+@keyframes reveal-line-up { from { transform: translate3d(0, 105%, 0); } }
+@keyframes reveal-pix { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-word { to { transform: translate3d(-9%, 0, 0); } }
+@keyframes hero-portrait { to { transform: translate3d(0, 8%, 0) scale(0.96); opacity: 0.45; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .name-letter, .fade-in, .marquee { animation: none !important; }
+  .rise-in, .line-in, .pix-render, .portrait-in, .marquee, .caret, .page-in { animation: none !important; }
+  details::details-content { transition: none; }
 }
 
-/* FAQ */
+/* Every page fades up as it arrives, so route changes are never a hard cut. */
+.page-in { animation: rise-in 0.6s var(--ease-out-expo) both; }
+
+/* Accordions: the panel opens and closes in step with its content fading, never a jump. */
+:root { interpolate-size: allow-keywords; }
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.5s var(--ease-out-expo), content-visibility 0.5s allow-discrete;
+}
+details[open]::details-content { block-size: auto; }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details[open] .faq-plus { transform: rotate(45deg); }
-.faq-plus { transition: transform 0.3s var(--ease-out-expo); }
+details .acc-body { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.3s ease, transform 0.3s ease; }
+details[open] .acc-body { opacity: 1; transform: none; transition: opacity 0.5s var(--ease-out-expo) 0.08s, transform 0.5s var(--ease-out-expo) 0.08s; }
+details .acc-btn { transition: background-color 0.25s, color 0.25s; }
+details[open] .acc-btn { background: var(--lime); color: #0d0d0d; }
+details .acc-btn .v { transition: transform 0.35s var(--ease-out-expo); transform-origin: center; }
+details[open] .acc-btn .v { transform: scaleY(0); }
+@media (prefers-reduced-motion: reduce) {
+  details .acc-body { opacity: 1; transform: none; }
+}
