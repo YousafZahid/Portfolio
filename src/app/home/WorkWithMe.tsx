@@ -26,7 +26,7 @@ export default function WorkWithMe() {
               data-reveal="rise"
               style={{ ["--r" as string]: i * 4 }}
               className={`flex min-h-[230px] flex-col justify-between rounded-[14px] border p-6 ${
-                i === 3 ? "border-[var(--yellow)] bg-[var(--yellow)] text-[var(--yellow-ink)]" : "panel"
+                i === 3 ? "lift border-[var(--yellow)] bg-[var(--yellow)] text-[var(--yellow-ink)]" : "lift panel"
               }`}
             >
               <div className="flex items-center justify-between">

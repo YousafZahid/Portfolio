@@ -126,7 +126,7 @@ export default function CaseStudyView({ project }: { project: Project }) {
             <span className="path">more-screens</span>
             <div className={`mt-6 grid gap-6 ${shown.length > 1 ? "md:grid-cols-2" : ""}`}>
               {shown.map((src, i) => (
-                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="block">
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="lift">
                   <Win url={project.url} label={project.title.toLowerCase()} image={src} alt={`${project.title} screen ${i + 1}`} sizes="(min-width: 768px) 46vw, 100vw" />
                 </a>
               ))}

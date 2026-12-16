@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contact, heroStats, positioning, spreads } from "../content";
 import ShipFeed, { type FeedItem } from "../components/ShipFeed";
+import { CountUp } from "../components/CountUp";
 import { findProject, host } from "../components/Win";
 
 const shortRole: Record<string, string> = {
@@ -22,6 +23,11 @@ const promises = [
   { title: "New codebase, shipping in days", text: "Kahlo: taken over and rebuilt in two weeks." },
 ];
 
+function Stat({ value }: { value: string }) {
+  const m = value.match(/^(\d+)(.*)$/);
+  return m ? <CountUp to={Number(m[1])} suffix={m[2]} /> : <>{value}</>;
+}
+
 export default function Hero() {
   return (
     <section aria-label="Introduction" className="relative">
@@ -35,7 +41,7 @@ export default function Hero() {
           <h1 className="h-hero mt-5">
             <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "120ms" }}>I build products</span></span>
             <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "200ms" }}>and keep them</span></span>
-            <span className="line-mask"><span className="line-in accent" style={{ ["--d" as string]: "280ms" }}>growing.</span></span>
+            <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "280ms" }}><span className="accent sweep">growing.</span></span></span>
           </h1>
 
           <p className="boot mt-6 max-w-[52ch] text-[16px] leading-[1.6] text-[var(--text-2)] md:text-[17px]" style={{ ["--d" as string]: "420ms" }}>
@@ -50,14 +56,14 @@ export default function Hero() {
           <dl className="boot mt-9 grid max-w-[600px] grid-cols-1 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-7" style={{ ["--d" as string]: "620ms" }}>
             {heroStats.map((s) => (
               <div key={s.label} className="mono flex items-baseline gap-2 whitespace-nowrap text-[12.5px]">
-                <dt className="font-semibold text-[var(--text)]">{s.value}</dt>
+                <dt className="font-semibold text-[var(--text)]"><Stat value={s.value} /></dt>
                 <dd className="text-[var(--muted)]">{s.label.toLowerCase()}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="boot" style={{ ["--d" as string]: "380ms" }}>
+        <div className="slide-in" style={{ ["--d" as string]: "380ms" }}>
           <ShipFeed items={feed} more="TransWord, ilmVault and Rislix are further down." />
         </div>
       </div>
@@ -65,7 +71,7 @@ export default function Hero() {
       <div className="wrap">
         <ol className="panel grid rounded-[14px] md:grid-cols-3">
           {promises.map((p, i) => (
-            <li key={p.title} data-reveal="rise" style={{ ["--r" as string]: i * 5 }} className={`p-6 md:p-8 ${i > 0 ? "border-t border-[var(--line)] md:border-t-0 md:border-l" : ""}`}>
+            <li key={p.title} data-reveal="rise" style={{ ["--r" as string]: i * 6 }} className={`p-6 md:p-8 ${i > 0 ? "border-t border-[var(--line)] md:border-t-0 md:border-l" : ""}`}>
               <span className="mono text-[12px] text-[var(--yellow)]">0{i + 1}</span>
               <h2 className="h-card mt-3 text-[17px]">{p.title}</h2>
               <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">{p.text}</p>

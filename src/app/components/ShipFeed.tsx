@@ -80,10 +80,10 @@ export default function ShipFeed({ items, more }: { items: FeedItem[]; more: str
               <i />
               <i />
             </span>
-            <span className="win-url" aria-live="off">{cur.host}</span>
+            <span key={cur.slug} className="win-url feed-url" aria-live="off">{cur.host}</span>
             <span />
           </div>
-          <div className="relative aspect-[16/9] overflow-hidden bg-[var(--panel)]">
+          <div key={active} className="feed-swap relative aspect-[16/9] overflow-hidden bg-[var(--panel)]">
             {items.map((it, i) =>
               it.image ? (
                 <Image
@@ -94,8 +94,8 @@ export default function ShipFeed({ items, more }: { items: FeedItem[]; more: str
                   sizes="(min-width: 1024px) 540px, 100vw"
                   loading="eager"
                   priority={i === 0}
-                  className="feed-img object-cover object-left-top transition-opacity duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{ opacity: i === active ? 1 : 0 }}
+                  className="feed-img object-cover object-left-top transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  style={{ opacity: i === active ? 1 : 0, transform: i === active ? "translate3d(0,0,0) scale(1)" : "translate3d(0,0,0) scale(1.04)" }}
                 />
               ) : null
             )}

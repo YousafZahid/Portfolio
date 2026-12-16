@@ -191,7 +191,7 @@ input:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visib
   animation-delay: var(--d, 0ms);
 }
 @keyframes boot { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
-.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .line-in {
   display: block;
   animation: line-in 0.95s var(--ease-out) both;
@@ -206,7 +206,7 @@ input:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visib
 }
 @keyframes feed-in { from { opacity: 0; transform: translate3d(-10px, 0, 0); } }
 .feed-bar { transform-origin: left; transform: scaleX(0); will-change: transform; }
-.feed-img { will-change: opacity; }
+.feed-img { will-change: opacity, transform; }
 .feed-bar.on { animation: feed-bar var(--t, 3200ms) linear both; }
 @keyframes feed-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .caret { display: inline-block; width: 7px; height: 13px; background: var(--yellow); vertical-align: -2px; animation: caret 1.1s steps(1) infinite; }
@@ -230,36 +230,84 @@ input:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visib
   background: var(--panel);
 }
 
-/* ---------- scroll-linked reveals (compositor only, rewind on the way up) ---------- */
+/* hover: a small lift and a warm border, no shadows. The lift uses the separate translate property so it never
+   fights the reveal's transform; the reveal rule below lists translate and border-color in its transition too. */
+.win { transition: border-color 0.4s var(--ease-out); }
+.lift { display: block; transition: translate 0.5s var(--ease-out), border-color 0.4s var(--ease-out); }
+.lift > .panel { transition: border-color 0.4s var(--ease-out); }
+.lift:hover { translate: 0 -4px; }
+.lift:hover .win, .lift.panel:hover, .lift:hover > .panel { border-color: rgba(241, 179, 60, 0.5); }
+
+/* ---------- reveals: time-based, set off once as each element enters (components/Reveals.tsx) ----------
+   Only transform and opacity move. Content is hidden only when script has run (.js on <html>), so a page
+   without script, or with reduced motion, shows everything in its finished state. */
 @media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out), translate 0.5s var(--ease-out), border-color 0.4s var(--ease-out);
+    transition-delay: calc(var(--r, 0) * 18ms), calc(var(--r, 0) * 18ms), 0s, 0s;
+  }
+  .js [data-reveal]:not([data-in]) { opacity: 0; }
+  .js [data-reveal="rise"]:not([data-in]) { transform: translate3d(0, 22px, 0); }
+  .js [data-reveal="head"]:not([data-in]) { transform: translate3d(0, 18px, 0); }
+  .js [data-reveal="type"]:not([data-in]) { transform: translate3d(-12px, 0, 0); }
+  .js [data-reveal="win"]:not([data-in]) { transform: translate3d(0, 18px, 0) scale(1.03); }
+
+  /* career rows: a yellow rule draws down the left edge as the row arrives */
+  [data-reveal="log"] { position: relative; }
+  .js [data-reveal="log"]:not([data-in]) { transform: translate3d(0, 18px, 0); }
+  [data-reveal="log"]::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: var(--yellow); transform-origin: top; transform: scaleY(1);
+    transition: transform 0.9s var(--ease-out) 0.15s;
+  }
+  .js [data-reveal="log"]:not([data-in])::before { transform: scaleY(0); }
+
+  /* toolbox chips pop in one after another */
+  [data-reveal="chips"] > * {
+    transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+    transition-delay: calc(120ms + var(--i, 0) * 45ms);
+  }
+  .js [data-reveal="chips"]:not([data-in]) { opacity: 1; }
+  .js [data-reveal="chips"]:not([data-in]) > * { opacity: 0; transform: scale(0.82); }
+
   @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--r, 0) * 1%) entry calc(60% + var(--r, 0) * 1%);
-    }
-    [data-reveal="rise"] { animation-name: rv-rise; }
-    [data-reveal="win"] { animation-name: rv-win; animation-range: entry 0% cover 25%; }
-    [data-reveal="type"] { animation-name: rv-type; animation-range: entry calc(10% + var(--r, 0) * 1%) entry calc(70% + var(--r, 0) * 1%); }
-    [data-reveal="line"] { animation-name: rv-line; transform-origin: left; animation-range: entry 0% cover 30%; }
-    [data-reveal="head"] { animation-name: rv-head; animation-range: entry 20% cover 35%; }
     .iso-col { animation: iso-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .iso-col:nth-child(even) { animation-name: iso-drift-b; }
   }
 }
-@keyframes rv-rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
-@keyframes rv-win { from { opacity: 0.3; transform: translate3d(0, 20px, 0); } }
-@keyframes rv-type { from { opacity: 0; transform: translate3d(-8px, 0, 0); } }
-@keyframes rv-line { from { transform: scaleX(0); } }
-@keyframes rv-head { from { opacity: 0; transform: translate3d(0, 0.25em, 0); } }
 @keyframes iso-drift { from { transform: translate3d(0, 60px, 0); } to { transform: translate3d(0, -60px, 0); } }
 @keyframes iso-drift-b { from { transform: translate3d(0, -48px, 0); } to { transform: translate3d(0, 48px, 0); } }
 
+/* hero: the yellow word gets a sweep under it once the lines are in */
+.sweep { position: relative; display: inline-block; }
+.sweep::after {
+  content: ""; position: absolute; left: 0.02em; right: 0.1em; bottom: -0.14em; height: 0.055em;
+  background: var(--yellow); border-radius: 2px; transform-origin: left; transform: scaleX(0);
+  animation: sweep 0.9s var(--ease-out) 0.95s forwards;
+}
+@keyframes sweep { to { transform: scaleX(1); } }
+.slide-in { animation: slide-in 0.9s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes slide-in { from { opacity: 0; transform: translate3d(28px, 0, 0); } }
+/* the feed's window nudges up as the next product comes on */
+.feed-swap { animation: feed-swap 0.6s var(--ease-out); }
+@keyframes feed-swap { from { transform: translate3d(0, 8px, 0); } }
+.feed-url { animation: feed-url 0.5s var(--ease-out); }
+@keyframes feed-url { from { opacity: 0; transform: translate3d(0, 5px, 0); } }
+
+/* links: the underline slides in from the left on hover */
+.link-u:hover { animation: ul-slide 0.55s var(--ease-out); }
+@keyframes ul-slide { from { background-size: 0% 1px; } to { background-size: 100% 1px; } }
+
+/* page change: the new page rises in */
+.page-in { animation: page-in 0.6s var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .boot, .line-in, .feed-row, .caret, .pulse, .feed-bar.on { animation: none !important; }
+  .boot, .line-in, .feed-row, .caret, .pulse, .feed-bar.on, .slide-in, .feed-swap, .feed-url, .page-in { animation: none !important; }
+  .sweep::after { animation: none; transform: scaleX(1); }
   .feed-bar.on { transform: scaleX(1); }
   .feed-img { transition: none !important; }
+  .lift:hover { translate: none; }
 }
 
 /* FAQ */

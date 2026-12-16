@@ -88,7 +88,7 @@ export default function ProjectsPage() {
               </>
             );
             return href ? (
-              <Link key={p.title} href={href} className="group block" {...(p.slug ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+              <Link key={p.title} href={href} data-reveal="rise" style={{ ["--r" as string]: (i % 2) * 6 }} className="lift group" {...(p.slug ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
                 {inner}
               </Link>
             ) : (

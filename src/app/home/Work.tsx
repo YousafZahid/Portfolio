@@ -10,7 +10,7 @@ function Pictures({ s, priority }: { s: Spread; priority: boolean }) {
         {s.group.map((g, k) => {
           const p = findProject(g.slug);
           return (
-            <Link key={g.slug} href={`/projects/${g.slug}`} className={`group block ${k === 0 ? "col-span-2" : ""}`}>
+            <Link key={g.slug} href={`/projects/${g.slug}`} className={`lift group ${k === 0 ? "col-span-2" : ""}`}>
               <Win
                 url={p?.url}
                 label={g.title.toLowerCase()}
@@ -33,7 +33,7 @@ function Pictures({ s, priority }: { s: Spread; priority: boolean }) {
   }
   const p = findProject(s.slug);
   return (
-    <Link href={`/projects/${s.slug}`} className="group block">
+    <Link href={`/projects/${s.slug}`} className="lift group">
       <Win
         url={p?.url}
         image={p?.image ?? s.image}
@@ -141,7 +141,7 @@ export default function Work() {
         </div>
         <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
           {more.map((p, k) => (
-            <Link key={p.title} href={p.slug ? `/projects/${p.slug}` : "/projects"} className="group block" data-reveal="rise" style={{ ["--r" as string]: (k % 2) * 6 }}>
+            <Link key={p.title} href={p.slug ? `/projects/${p.slug}` : "/projects"} className="lift group" data-reveal="rise" style={{ ["--r" as string]: (k % 2) * 6 }}>
               {p.image ? (
                 <Win url={p.url} label={p.title.toLowerCase()} image={p.image} alt={`${p.title} screenshot`} sizes="(min-width: 768px) 46vw, 100vw" reveal={false} className="transition-colors group-hover:border-[var(--line-2)]" />
               ) : (

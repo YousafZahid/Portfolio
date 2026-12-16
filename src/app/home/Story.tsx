@@ -65,7 +65,7 @@ export default function Story() {
           </div>
           <ol>
             {story.map((r, i) => (
-              <li key={r.title} data-reveal="rise" style={{ ["--r" as string]: 2 }} className="grid gap-x-6 gap-y-4 border-t border-[var(--line)] p-5 first:border-t-0 md:grid-cols-12 md:p-7">
+              <li key={r.title} data-reveal="log" style={{ ["--r" as string]: 2 }} className="grid gap-x-6 gap-y-4 border-t border-[var(--line)] p-5 first:border-t-0 md:grid-cols-12 md:p-7">
                 <div className="md:col-span-3">
                   <span className={`chip ${i === 0 ? "chip-warn" : "chip-line"}`}>{r.when}</span>
                   <h3 className="h-card mt-3 text-[18px]">{r.title}</h3>
@@ -119,7 +119,7 @@ export default function Story() {
               key={g.group}
               data-reveal="rise"
               style={{ ["--r" as string]: (i % 4) * 3 }}
-              className={`panel flex flex-col rounded-[14px] p-5 md:p-6 ${i < 3 ? "md:col-span-4" : "md:col-span-3"}`}
+              className={`lift panel flex flex-col rounded-[14px] p-5 md:p-6 ${i < 3 ? "md:col-span-4" : "md:col-span-3"}`}
             >
               <div className="flex items-center justify-between">
                 <span className="mono text-[13px]">
@@ -128,9 +128,9 @@ export default function Story() {
                 </span>
                 <span className="kicker">{String(g.items.length).padStart(2, "0")}</span>
               </div>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {g.items.map((it) => (
-                  <li key={it} className="rounded-[6px] border border-[var(--line-2)] bg-[var(--bg)] px-2.5 py-1 text-[13px] text-[var(--text-2)]">
+              <ul data-reveal="chips" className="mt-6 flex flex-wrap gap-2">
+                {g.items.map((it, k) => (
+                  <li key={it} style={{ ["--i" as string]: k }} className="rounded-[6px] border border-[var(--line-2)] bg-[var(--bg)] px-2.5 py-1 text-[13px] text-[var(--text-2)]">
                     {it}
                   </li>
                 ))}
