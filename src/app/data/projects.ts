@@ -21,7 +21,7 @@ export interface Project {
   galleryCount?: number;
   caseStudy?: CaseStudy;
   /** Drawn in code until a real screenshot exists. */
-  placeholder?: "clips" | "storyboard";
+  placeholder?: "clips" | "storyboard" | "data";
 }
 
 export const projects: Project[] = [
@@ -418,7 +418,23 @@ export const projects: Project[] = [
     gradient: "from-blue-500/20 to-cyan-500/20",
     borderColor: "border-blue-500/50",
     url: null,
-    featured: false
+    featured: true,
+    slug: "datahighonlikes",
+    placeholder: "data",
+    caseStudy: {
+      overview:
+        "An influencer data platform built at BitBash, holding 9.5M+ profiles (160GB+) in PostgreSQL and TimescaleDB.",
+      problem:
+        "Influencer data has to be collected continuously and kept queryable as it grows into millions of rows.",
+      build: [
+        "Parallel Python workers that collect profiles into PostgreSQL and TimescaleDB.",
+        "Fault-tolerant pipelines.",
+        "A Django REST analytics platform over millions of rows.",
+        "FastAPI and React dashboards on TikTok Shop data.",
+      ],
+      impact: "9.5M+ profiles and 160GB+ of data in one platform.",
+      role: "Full stack developer at BitBash.",
+    }
   },
   {
     title: "Commerce Social",
