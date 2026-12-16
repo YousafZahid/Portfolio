@@ -25,15 +25,15 @@ export default function Contact() {
     "w-full rounded-[8px] border border-[var(--line-2)] bg-[var(--bg)] px-3 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--muted-2)] focus:border-[var(--yellow)] transition-colors";
 
   return (
-    <section id="contact" className="wrap scroll-mt-20 py-24 md:py-32">
+    <section id="contact" className="wrap scroll-mt-20 py-20 md:py-28">
       <div className="grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <span className="path">contact</span>
-          <h2 data-reveal="head" className="h-sec mt-5 !text-[clamp(44px,6vw,88px)]">
+          <h2 data-reveal="head" className="h-sec mt-5">
             Say <span className="accent">hello.</span>
           </h2>
         </div>
-        <p className="text-[16px] leading-relaxed text-[var(--text-2)] md:col-span-5 md:pb-3">
+        <p className="max-w-[56ch] text-[16px] leading-relaxed text-[var(--text-2)] md:col-span-5 md:pb-1">
           I&apos;m open to full-time roles and freelance projects. Tell me what you&apos;re building and where it&apos;s stuck.
         </p>
       </div>
@@ -44,7 +44,7 @@ export default function Contact() {
           <div className="panel rounded-[14px] p-6 md:p-7">
             <span className="kicker">email</span>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${contact.email}`} className="break-all text-[21px] font-semibold tracking-[-0.02em] hover:text-[var(--yellow)] md:text-[24px]">
+              <a href={`mailto:${contact.email}`} className="break-all text-[19px] font-semibold tracking-[-0.02em] hover:text-[var(--yellow)] md:text-[21px]">
                 {contact.email}
               </a>
               <button type="button" onClick={copy} className="mono rounded-[6px] border border-[var(--line-2)] px-3 py-1.5 text-[12px] hover:border-[var(--muted-2)]">
@@ -74,7 +74,7 @@ export default function Contact() {
           </div>
 
           <div className="panel rounded-[14px] p-6 md:p-7">
-            <h3 className="h-card text-[20px]">Before you write</h3>
+            <h3 className="h-card text-[18px]">Before you write</h3>
             <div className="mt-3 divide-y divide-[var(--line)]">
               {faq.map((f) => (
                 <details key={f.q} className="group py-3.5">

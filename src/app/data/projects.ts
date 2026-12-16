@@ -101,7 +101,7 @@ export const projects: Project[] = [
   {
     title: "8x Scout",
     category: "SaaS Product",
-    description: "Referral platform for 8x, the creator network behind organic video for consumer brands. Students and new graduates in Türkiye become \"scouts\": they refer brands, get them to book a call with 8x, and earn commission when the deal closes. Tracking who brought in which brand honestly is the whole job, so the right scout gets paid.",
+    description: "A 3-week cohort for people with a network, run by 8x, the creator network behind organic video for consumer brands. Scouts introduce brands they know to 8x and earn when 8x wins the deal; the best scouts get hired. Tracking who brought in which brand honestly is the whole job, so the right scout gets paid.",
     technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Supabase Auth", "TanStack Query", "next-intl"],
     features: [
       "Personal referral link and code, with click tracking that ignores link-preview bots",
@@ -109,20 +109,20 @@ export const projects: Project[] = [
       "Strict link-or-code attribution, with a human review queue for anything unclear",
       "Deal pipeline (booked, held, won/lost) that creates commissions automatically",
       "Commission ledger (pending, approved, payable, paid) and a scout wallet",
-      "Four-level career path with onboarding academy and leaderboard",
+      "Season leaderboard that counts every booked call and won deal",
       "Role-based admin console with a full audit log",
-      "Bilingual interface in English and Turkish"
+      "Scout portal to follow every step of an introduction"
     ],
     gradient: "from-orange-500/20 to-rose-500/20",
     borderColor: "border-orange-500/50",
     url: "https://8x-scout.vercel.app",
     featured: true,
     slug: "8x-scout",
-    image: "/projects/8x-scout/main.png",
+    image: "/projects/scout/main.png",
     galleryCount: 3,
     caseStudy: {
       overview:
-        "A referral platform for an 8x Social pilot in Türkiye that tracks which scout brought in which brand, so the right person gets paid.",
+        "A 3-week scout cohort for 8x: 20 hand-picked scouts introduce brands to 8x, follow every step from their portal, and earn when the deal is won. The platform tracks which scout brought in which brand, so the right person gets paid.",
       problem:
         "8x wanted outside referrers to source brands, but attribution that guesses will eventually pay the wrong person and cost the scouts' trust.",
       build: [
@@ -132,7 +132,7 @@ export const projects: Project[] = [
         "Custom RBAC on top of Supabase Auth, staff invites, scheduled cron jobs, and English/Turkish localisation through next-intl.",
       ],
       impact:
-        "A documented pilot platform where every payout can be traced back to a link, a code, or a human decision.",
+        "A live cohort platform where every payout can be traced back to a link, a code, or a human decision.",
       role: "Main developer: data model, attribution logic, scout dashboard and admin console.",
     }
   },

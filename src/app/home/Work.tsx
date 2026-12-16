@@ -53,7 +53,7 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
   const p = findProject(s.slug);
   const h = s.group ? null : host(p?.url);
   return (
-    <article className="grid gap-8 border-t border-[var(--line)] py-14 md:py-20 lg:grid-cols-12 lg:gap-12">
+    <article className="grid gap-8 border-t border-[var(--line)] py-14 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
       <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
         <Pictures s={s} priority={i === 0} />
       </div>
@@ -64,10 +64,10 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
           <span className="chip chip-line">{s.role}</span>
           <span className="chip chip-line">{s.client}</span>
         </div>
-        <h3 data-reveal="head" className="h-sec mt-5 !text-[clamp(38px,4vw,56px)]">{s.title}</h3>
+        <h3 data-reveal="head" className="h-sec mt-4 !text-[clamp(28px,2.6vw,36px)]">{s.title}</h3>
         <p className="mono mt-2 text-[13px] text-[var(--muted)]">{s.line}</p>
 
-        <p data-reveal="rise" className="mt-6 text-[18px] leading-[1.5] text-[var(--text-2)]">
+        <p data-reveal="rise" className="mt-5 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--text-2)]">
           {s.brief[0]}
           <span className="text-[var(--text)] underline decoration-[var(--yellow)] decoration-2 underline-offset-[5px]">{s.brief[1]}</span>
           {s.brief[2]}
@@ -76,7 +76,7 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
         <div data-reveal="rise" style={{ ["--r" as string]: 4 }} className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--line)]">
           {[s.big, ...(s.second ? [s.second] : [])].map((m, k) => (
             <div key={m.label} className={`bg-[var(--panel)] p-4 md:p-5 ${s.second ? "" : "col-span-2"}`}>
-              <div className={`text-[40px] font-bold leading-none tracking-[-0.04em] md:text-[48px] ${k === 0 ? "text-[var(--yellow)]" : ""}`}>{m.value}</div>
+              <div className={`text-[34px] font-bold leading-none tracking-[-0.035em] md:text-[40px] ${k === 0 ? "text-[var(--yellow)]" : ""}`}>{m.value}</div>
               <p className="mt-2 text-[13px] leading-snug text-[var(--muted)]">{m.label}</p>
             </div>
           ))}
@@ -91,7 +91,7 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
             {s.built.map((b, k) => (
               <li key={b} data-reveal="type" style={{ ["--r" as string]: k * 4 }} className="grid grid-cols-[28px_1fr_auto] items-start gap-3 border-t border-[var(--line)] px-4 py-2.5 first:border-t-0">
                 <span className="mono pt-[2px] text-[11.5px] text-[var(--muted-2)]">0{k + 1}</span>
-                <span className="text-[14px] leading-snug">{b}</span>
+                <span className="text-[14px] leading-snug text-[var(--text-2)]">{b}</span>
                 <span className="chip !h-[20px] !text-[10.5px]">built</span>
               </li>
             ))}
@@ -136,7 +136,7 @@ export default function Work() {
 
       <div className="border-t border-[var(--line)] pt-14 pb-24 md:pt-20 md:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h3 className="h-sec !text-[clamp(32px,3.4vw,44px)]">More work</h3>
+          <h3 className="h-sec !text-[clamp(26px,2.4vw,32px)]">More work</h3>
           <Link href="/projects" className="link-u text-[14px] font-medium">All work</Link>
         </div>
         <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">

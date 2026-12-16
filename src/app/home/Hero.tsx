@@ -32,13 +32,13 @@ export default function Hero() {
             <span>full stack developer · open to full-time roles and freelance projects</span>
           </p>
 
-          <h1 className="h-hero mt-6">
+          <h1 className="h-hero mt-5">
             <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "120ms" }}>I build products</span></span>
             <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "200ms" }}>and keep them</span></span>
             <span className="line-mask"><span className="line-in accent" style={{ ["--d" as string]: "280ms" }}>growing.</span></span>
           </h1>
 
-          <p className="boot mt-7 max-w-[540px] text-[17px] leading-[1.55] text-[var(--text-2)] md:text-[18px]" style={{ ["--d" as string]: "420ms" }}>
+          <p className="boot mt-6 max-w-[52ch] text-[16px] leading-[1.6] text-[var(--text-2)] md:text-[17px]" style={{ ["--d" as string]: "420ms" }}>
             {positioning.body} Python (Django, FastAPI) and React/Next.js, taken to production.
           </p>
 
@@ -47,7 +47,7 @@ export default function Hero() {
             <a href={contact.cv} download className="btn-o">Download CV</a>
           </div>
 
-          <dl className="boot mt-10 grid max-w-[600px] grid-cols-1 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-7" style={{ ["--d" as string]: "620ms" }}>
+          <dl className="boot mt-9 grid max-w-[600px] grid-cols-1 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-7" style={{ ["--d" as string]: "620ms" }}>
             {heroStats.map((s) => (
               <div key={s.label} className="mono flex items-baseline gap-2 whitespace-nowrap text-[12.5px]">
                 <dt className="font-semibold text-[var(--text)]">{s.value}</dt>
@@ -67,8 +67,8 @@ export default function Hero() {
           {promises.map((p, i) => (
             <li key={p.title} data-reveal="rise" style={{ ["--r" as string]: i * 5 }} className={`p-6 md:p-8 ${i > 0 ? "border-t border-[var(--line)] md:border-t-0 md:border-l" : ""}`}>
               <span className="mono text-[12px] text-[var(--yellow)]">0{i + 1}</span>
-              <h2 className="h-card mt-3 text-[18px]">{p.title}</h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">{p.text}</p>
+              <h2 className="h-card mt-3 text-[17px]">{p.title}</h2>
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">{p.text}</p>
             </li>
           ))}
         </ol>

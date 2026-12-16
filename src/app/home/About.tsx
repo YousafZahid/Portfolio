@@ -9,11 +9,11 @@ const rows: [string, string][] = [
 
 export default function About() {
   return (
-    <section id="about" className="wrap scroll-mt-20 py-24 md:py-32">
+    <section id="about" className="wrap scroll-mt-20 py-20 md:py-28">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <span className="path">about</span>
-          <p data-reveal="head" className="mt-6 text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] md:text-[42px]">
+          <p data-reveal="head" className="mt-6 max-w-[34ch] text-[22px] font-semibold leading-[1.3] tracking-[-0.025em] md:text-[28px]">
             {positioning.lead} <span className="hl">{positioning.body}</span>{" "}
             <span className="text-[var(--muted)]">{positioning.tail}</span>
           </p>
@@ -46,7 +46,7 @@ export default function About() {
       <div className="mt-16 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-[var(--line)] pt-6 md:mt-20">
         <span className="kicker mr-3">clients and teams</span>
         {clients.map((c, i) => (
-          <span key={c} data-reveal="rise" style={{ ["--r" as string]: i * 2 }} className="mono rounded-[6px] border border-[var(--line-2)] px-3 py-1.5 text-[14px] text-[var(--text-2)]">
+          <span key={c} data-reveal="rise" style={{ ["--r" as string]: i * 2 }} className="mono rounded-[6px] border border-[var(--line-2)] px-3 py-1.5 text-[13px] text-[var(--text-2)]">
             <span className="hl">[</span>
             {c}
             <span className="hl">]</span>

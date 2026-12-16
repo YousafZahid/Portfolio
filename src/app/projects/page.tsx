@@ -40,7 +40,7 @@ export default function ProjectsPage() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <span className="path boot">archive</span>
-            <h1 className="h-hero mt-5 !text-[clamp(44px,6vw,84px)]">
+            <h1 className="h-hero mt-5 !text-[clamp(36px,4.2vw,58px)]">
               <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "80ms" }}>Everything I&apos;ve</span></span>
               <span className="line-mask"><span className="line-in accent" style={{ ["--d" as string]: "160ms" }}>worked on.</span></span>
             </h1>
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
                   </span>
                   <span className="mono text-right text-[11.5px] text-[var(--muted)]">{p.category}</span>
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">{p.description}</p>
+                <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-[var(--muted)]">{p.description}</p>
               </>
             );
             return href ? (

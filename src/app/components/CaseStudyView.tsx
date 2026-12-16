@@ -29,10 +29,10 @@ export default function CaseStudyView({ project }: { project: Project }) {
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <h1 className="h-hero lg:col-span-7 !text-[clamp(44px,6.4vw,92px)]">
+          <h1 className="h-hero lg:col-span-7 !text-[clamp(36px,4.4vw,62px)]">
             <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "80ms" }}>{project.title}</span></span>
           </h1>
-          <p className="boot text-[18px] leading-[1.5] text-[var(--text-2)] lg:col-span-5 lg:pb-2" style={{ ["--d" as string]: "200ms" }}>
+          <p className="boot max-w-[56ch] text-[16.5px] leading-[1.6] text-[var(--text-2)] lg:col-span-5 lg:pb-1" style={{ ["--d" as string]: "200ms" }}>
             {cs.overview}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function CaseStudyView({ project }: { project: Project }) {
 
         <section className="mt-20 grid gap-8 md:mt-28 md:grid-cols-12">
           <span className="path md:col-span-3">the-brief</span>
-          <p data-reveal="head" className="text-[26px] font-semibold leading-[1.18] tracking-[-0.03em] md:col-span-9 md:text-[38px]">
+          <p data-reveal="head" className="max-w-[40ch] text-[21px] font-semibold leading-[1.35] tracking-[-0.02em] md:col-span-9 md:text-[27px]">
             {spread ? (
               <>
                 {spread.brief[0]}
@@ -83,7 +83,7 @@ export default function CaseStudyView({ project }: { project: Project }) {
           <section className={`mt-14 grid gap-3 md:mt-20 ${numbers.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {numbers.map((n, i) => (
               <div key={n.label} data-reveal="rise" style={{ ["--r" as string]: i * 5 }} className="panel rounded-[14px] p-6 md:p-8">
-                <div className={`text-[56px] font-bold leading-none tracking-[-0.05em] md:text-[80px] ${i === 0 ? "text-[var(--yellow)]" : ""}`}>{n.value}</div>
+                <div className={`text-[40px] font-bold leading-none tracking-[-0.04em] md:text-[48px] ${i === 0 ? "text-[var(--yellow)]" : ""}`}>{n.value}</div>
                 <p className="mt-3 max-w-[420px] text-[14.5px] leading-snug text-[var(--muted)]">{n.label}</p>
               </div>
             ))}
@@ -107,7 +107,7 @@ export default function CaseStudyView({ project }: { project: Project }) {
               {cs.build.map((b, i) => (
                 <li key={i} data-reveal="type" style={{ ["--r" as string]: i * 3 }} className="grid grid-cols-[36px_1fr] items-start gap-3 border-t border-[var(--line)] px-4 py-4 first:border-t-0 md:grid-cols-[48px_1fr_auto] md:px-6">
                   <span className="mono pt-[3px] text-[12px] text-[var(--yellow)]">0{i + 1}</span>
-                  <p className="text-[15.5px] leading-relaxed md:text-[17px]">{b}</p>
+                  <p className="max-w-[70ch] text-[15px] leading-relaxed md:text-[16px]">{b}</p>
                   <span className="chip hidden md:inline-flex">built</span>
                 </li>
               ))}
@@ -145,7 +145,7 @@ export default function CaseStudyView({ project }: { project: Project }) {
           <Link href={`/projects/${next.slug}`} className="group panel mt-24 flex flex-wrap items-end justify-between gap-6 rounded-[20px] p-6 md:mt-32 md:p-10">
             <div>
               <span className="kicker">next case study</span>
-              <span className="mt-3 block text-[clamp(40px,6vw,88px)] font-bold leading-none tracking-[-0.045em] transition-colors group-hover:text-[var(--yellow)]">
+              <span className="mt-3 block text-[clamp(30px,3.6vw,48px)] font-bold leading-none tracking-[-0.035em] transition-colors group-hover:text-[var(--yellow)]">
                 {next.title}
               </span>
             </div>

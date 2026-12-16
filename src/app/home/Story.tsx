@@ -22,13 +22,13 @@ export default function Story() {
     <section id="story" className="scroll-mt-20">
       {/* the wall */}
       <div className="relative overflow-hidden border-y border-[var(--line)]">
-        <div className="iso-stage h-[560px] md:h-[720px]" aria-hidden="true">
+        <div className="iso-stage h-[520px] md:h-[640px]" aria-hidden="true">
           <div className="iso-plane">
             {cols.map((c, ci) => (
               <div key={ci} className="iso-col">
                 {c.map((s) => (
                   <div key={s.src} className="iso-card">
-                    <Image src={s.src} alt="" fill sizes="300px" className="object-cover object-left-top" />
+                    <Image src={s.src} alt="" fill sizes="320px" loading="eager" className="object-cover object-left-top" />
                   </div>
                 ))}
               </div>
@@ -41,7 +41,7 @@ export default function Story() {
         <div className="absolute inset-0">
           <div className="wrap flex h-full flex-col justify-start pt-14 md:justify-center md:pt-0">
             <span className="path">story</span>
-            <h2 data-reveal="head" className="h-sec mt-5 max-w-[560px] !text-[clamp(40px,5.2vw,76px)]">
+            <h2 data-reveal="head" className="h-sec mt-5 max-w-[440px] !text-[clamp(30px,3.4vw,46px)]">
               <span className="hl">{worked?.value ?? "15+"}</span> products worked on, from an internship to leading them.
             </h2>
             <p className="kicker mt-6">Yousaf Zahid · 2021 to now</p>
@@ -50,7 +50,7 @@ export default function Story() {
       </div>
 
       {/* career, as a log */}
-      <div className="wrap py-20 md:py-28">
+      <div className="wrap py-20 md:py-24">
         <div className="panel overflow-hidden rounded-[14px]">
           <div className="flex h-[42px] items-center justify-between border-b border-[var(--line)] bg-[var(--bg-2)] px-4">
             <span className="flex items-center gap-3">
@@ -68,9 +68,9 @@ export default function Story() {
               <li key={r.title} data-reveal="rise" style={{ ["--r" as string]: 2 }} className="grid gap-x-6 gap-y-4 border-t border-[var(--line)] p-5 first:border-t-0 md:grid-cols-12 md:p-7">
                 <div className="md:col-span-3">
                   <span className={`chip ${i === 0 ? "chip-warn" : "chip-line"}`}>{r.when}</span>
-                  <h3 className="h-card mt-3 text-[20px]">{r.title}</h3>
+                  <h3 className="h-card mt-3 text-[18px]">{r.title}</h3>
                 </div>
-                <p className="text-[15px] leading-relaxed text-[var(--text-2)] md:col-span-5">{r.text}</p>
+                <p className="max-w-[60ch] text-[15px] leading-relaxed text-[var(--text-2)] md:col-span-5">{r.text}</p>
                 <div className="md:col-span-4 md:justify-self-end">
                   {r.thumb ? (
                     <div className="win w-full max-w-[300px]">
@@ -105,7 +105,7 @@ export default function Story() {
       </div>
 
       {/* toolbox: one card per group, three over four so the grid has no holes */}
-      <div id="toolbox" className="wrap scroll-mt-20 pb-24 md:pb-32">
+      <div id="toolbox" className="wrap scroll-mt-20 pb-20 md:pb-28">
         <div className="mb-10 grid gap-4 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <span className="path">toolbox</span>
@@ -130,7 +130,7 @@ export default function Story() {
               </div>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {g.items.map((it) => (
-                  <li key={it} className="rounded-[6px] border border-[var(--line-2)] bg-[var(--bg)] px-2.5 py-1 text-[13.5px] text-[var(--text-2)]">
+                  <li key={it} className="rounded-[6px] border border-[var(--line-2)] bg-[var(--bg)] px-2.5 py-1 text-[13px] text-[var(--text-2)]">
                     {it}
                   </li>
                 ))}

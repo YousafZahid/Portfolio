@@ -92,8 +92,9 @@ export default function ShipFeed({ items, more }: { items: FeedItem[]; more: str
                   alt={i === active ? `${it.title} screenshot` : ""}
                   fill
                   sizes="(min-width: 1024px) 540px, 100vw"
-                  priority={i < 2}
-                  className="feed-img object-cover object-left-top transition-opacity duration-700 ease-[var(--ease-out)]"
+                  loading="eager"
+                  priority={i === 0}
+                  className="feed-img object-cover object-left-top transition-opacity duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{ opacity: i === active ? 1 : 0 }}
                 />
               ) : null
@@ -115,12 +116,12 @@ export default function ShipFeed({ items, more }: { items: FeedItem[]; more: str
               >
                 <span className={`mono text-[11.5px] ${on ? "text-[var(--yellow)]" : "text-[var(--muted-2)]"}`}>0{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[14.5px] font-medium">{it.title}</span>
+                  <span className="block truncate text-[14px] font-medium">{it.title}</span>
                   <span className="mono block truncate text-[11.5px] text-[var(--muted)]">{it.line}</span>
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="chip-line chip hidden sm:inline-flex">{it.role}</span>
-                  <span className={`chip ${on ? "chip-warn" : ""}`}>{on ? "on screen" : "live"}</span>
+                  <span className={`chip chip-state ${on ? "chip-warn" : ""}`}>{on ? "on screen" : "live"}</span>
                 </span>
               </Link>
               {on && (
