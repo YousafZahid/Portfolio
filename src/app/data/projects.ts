@@ -40,10 +40,11 @@ export const projects: Project[] = [
     ],
     gradient: "from-fuchsia-500/20 to-violet-500/20",
     borderColor: "border-fuchsia-500/50",
-    url: null,
+    url: "https://hullawave.com/",
     featured: true,
     slug: "hullawave",
-    placeholder: "clips",
+    image: "/projects/hullawave/main.png",
+    galleryCount: 2,
     caseStudy: {
       overview:
         "A SaaS for streamers that turns a long stream into short clips ready for social media. Built for 8x.",
@@ -75,10 +76,11 @@ export const projects: Project[] = [
     ],
     gradient: "from-amber-500/20 to-rose-500/20",
     borderColor: "border-amber-500/50",
-    url: null,
+    url: "https://www.kahlomotion.com/",
     featured: true,
     slug: "kahlo",
-    placeholder: "storyboard",
+    image: "/projects/kahlo/main.png",
+    galleryCount: 3,
     caseStudy: {
       overview:
         "An 8x product that turns a written idea into a narrated, animated video.",
