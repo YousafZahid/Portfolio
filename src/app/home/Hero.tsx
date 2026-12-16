@@ -8,14 +8,14 @@ type Card =
 
 // Real screenshots of his products between poster cards that carry his own positioning. The centre card is the 3x.
 const cards: Card[] = [
-  { kind: "shot", src: "/projects/deelmap/main.png", label: "Deelmap" },
+  { kind: "shot", src: "/projects/sync/main.png", label: "Sync" },
   { kind: "poster", tone: "ink", lines: ["Own the", "product.", "Grow the", "numbers."], small: "How I work" },
   { kind: "shot", src: "/projects/ilmvault/main.png", label: "ilmVault for Institutions" },
   { kind: "shot", src: "/projects/transword/main.png", label: "TransWord" },
   { kind: "poster", tone: "orange", lines: ["3x", "revenue"], small: "TransWord, while I led development" },
   { kind: "shot", src: "/projects/rislix/main.png", label: "Rislix" },
   { kind: "poster", tone: "ink", lines: ["Sole", "developer", "of four", "products."], small: "HullaWave, Kahlo, ilmVault for Institutions, Rislix" },
-  { kind: "shot", src: "/projects/8x-signals/main.png", label: "8x Signals" },
+  { kind: "shot", src: "/projects/8x-scout/main.png", label: "8x Scout" },
   { kind: "poster", tone: "paper", lines: ["New", "codebase.", "Shipping", "in days."], small: "Kahlo: taken over and rebuilt in two weeks" },
 ];
 

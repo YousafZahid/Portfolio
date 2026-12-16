@@ -4,7 +4,36 @@ import { moreWork, spreads, type Spread } from "../content";
 import { projects } from "../data/projects";
 import ProjectPlaceholder from "../components/ProjectPlaceholder";
 
+// A company spread shows its products together, each tile opening its own case study.
+function Group({ s }: { s: Spread }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 md:gap-4">
+      {s.group!.map((g, k) => (
+        <Link
+          key={g.slug}
+          href={`/projects/${g.slug}`}
+          data-reveal="frame"
+          style={{ ["--r" as string]: k * 4 }}
+          className={`group relative block overflow-hidden rounded-[4px] bg-[var(--ink)] ${k === 0 ? "col-span-2 aspect-[16/7]" : "aspect-[16/11]"}`}
+        >
+          {g.image ? (
+            <Image src={g.image} alt={`${g.title} screenshot`} fill sizes="(min-width: 768px) 31vw, 50vw" className="frame-img object-cover object-left-top" />
+          ) : (
+            <div className="frame-img absolute inset-0">
+              <ProjectPlaceholder kind={g.placeholder!} />
+            </div>
+          )}
+          <span className="absolute bottom-2 left-2 rounded-[3px] bg-[var(--paper)] px-2 py-1 text-[11px] md:text-[12px] font-medium transition-colors group-hover:bg-[var(--orange)]">
+            {g.title} <span className="text-[var(--muted)] group-hover:text-[var(--ink)]">· {g.line}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 function Picture({ s, priority = false }: { s: Spread; priority?: boolean }) {
+  if (s.group) return <Group s={s} />;
   return (
     <div data-reveal="frame" className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--ink)]">
       {s.image ? (
@@ -32,9 +61,13 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
     <article className="border-t border-[var(--line-strong)] pt-5 pb-20 md:pb-32">
       <div className="flex items-center justify-between text-[13px]">
         <span className="tag">({n})</span>
-        <Link href={`/projects/${s.slug}`} className="link-u font-medium">
-          Case study
-        </Link>
+        {s.group ? (
+          <span className="tag">({s.group.length} products)</span>
+        ) : (
+          <Link href={`/projects/${s.slug}`} className="link-u font-medium">
+            Case study
+          </Link>
+        )}
       </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-12 md:items-end">
@@ -92,13 +125,13 @@ function SpreadView({ s, i }: { s: Spread; i: number }) {
 }
 
 export default function Work() {
-  const more = moreWork.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
+  const more = moreWork.map((key) => projects.find((p) => p.slug === key || p.title === key)).filter((p) => p != null);
   return (
     <section id="work" className="wrap scroll-mt-20 pt-10 md:pt-16">
       <div className="mb-10 md:mb-16 flex flex-wrap items-end justify-between gap-4">
         <h2 data-reveal="big" className="display text-[22vw] md:text-[12vw] xl:text-[172px]">Selected work</h2>
         <p className="max-w-[300px] text-[13px] text-[var(--muted)] md:pb-4">
-          Six products and what I did on each.
+          My latest work first, and what I did on each.
         </p>
       </div>
 
@@ -114,16 +147,23 @@ export default function Work() {
         </div>
         <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
           {more.map((p, k) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="group block" data-reveal="rise" style={{ ["--r" as string]: (k % 2) * 6 }}>
+            <Link key={p.title} href={p.slug ? `/projects/${p.slug}` : "/projects"} className="group block" data-reveal="rise" style={{ ["--r" as string]: (k % 2) * 6 }}>
               <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--paper-3)]">
-                <Image src={p.image!} alt={`${p.title} screenshot`} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover object-left-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+                {p.image ? (
+                  <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover object-left-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+                ) : (
+                  <div className="ink-field flex h-full w-full flex-col justify-between p-6 md:p-8">
+                    <span className="text-[12px] text-[#a9a9a4]">{p.category}</span>
+                    <span className="display text-[64px] md:text-[96px] leading-[0.88]">{p.title}</span>
+                  </div>
+                )}
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-4 text-[13px]">
                 <span>
-                  <span className="tag mr-2">{String(k + 7).padStart(2, "0")}</span>
+                  <span className="tag mr-2">{String(k + spreads.length + 1).padStart(2, "0")}</span>
                   <span className="font-medium">{p.title}</span>
                 </span>
-                <span className="text-[var(--muted)] text-right">{p.caseStudy?.role.split(":")[0]}</span>
+                <span className="text-[var(--muted)] text-right">{p.caseStudy?.role.split(":")[0] ?? "Worked on it"}</span>
               </div>
             </Link>
           ))}

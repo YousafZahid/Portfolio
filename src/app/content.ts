@@ -35,27 +35,11 @@ export type Spread = {
   second?: { value: string; label: string };
   brief: [string, string, string]; // before, highlighted, after
   built: string[];
+  /** A company spread: several products, each with its own picture and case study. */
+  group?: { slug: string; title: string; line: string; image?: string; placeholder?: "clips" | "storyboard" | "data" }[];
 };
 
 export const spreads: Spread[] = [
-  {
-    slug: "transword",
-    title: "TransWord",
-    line: "AI translation for documents, audio and video",
-    role: "Lead developer",
-    client: "TransWord",
-    stack: "Python, Django, Next.js",
-    image: "/projects/transword/main.png",
-    big: { value: "3x", label: "Revenue growth over the period I led development" },
-    second: { value: "100+", label: "Languages" },
-    brief: ["I lead development across the Django backend and the Next.js frontend. ", "Revenue grew 3x", " over the period I led it."],
-    built: [
-      "PDF, Word and PowerPoint translation that keeps layout, tables and right-to-left text",
-      "PDF Studio, an in-browser PDF editor with AI editing and redaction",
-      "Video dubbing with speaker detection and batch uploads",
-      "Credit-based billing with SafePay and Paddle",
-    ],
-  },
   {
     slug: "hullawave",
     title: "HullaWave",
@@ -89,6 +73,59 @@ export const spreads: Spread[] = [
       "Billing kill switch and refund clawback",
       "Feature-flag admin",
       "Security fixes across the platform",
+    ],
+  },
+  {
+    slug: "8x-scout",
+    title: "8x Scout",
+    line: "A referral platform for 8x's pilot in Türkiye",
+    role: "Main developer",
+    client: "8x",
+    stack: "Next.js, Prisma, PostgreSQL",
+    image: "/projects/8x-scout/main.png",
+    big: { value: "2", label: "Languages, English and Turkish, across the whole product" },
+    second: { value: "4", label: "Career levels for scouts, with an onboarding academy" },
+    brief: ["Students refer brands to 8x and earn commission when a deal closes. ", "Every payout traces back to a link, a code or a human decision", ", so the right scout gets paid."],
+    built: [
+      "Referral links and codes, with click tracking that ignores link-preview bots",
+      "A commission ledger: pending, approved, payable, paid",
+      "A role-based admin console with a full audit log",
+      "English and Turkish through next-intl",
+    ],
+  },
+  {
+    slug: "sync",
+    title: "Sync",
+    line: "The meeting platform for remote and hybrid teams",
+    role: "Sole developer of the client app",
+    client: "8x",
+    stack: "Python, Flask, LiveKit, Gemini",
+    image: "/projects/sync/main.png",
+    big: { value: "1", label: "Server per client, set up automatically after purchase" },
+    brief: ["Video meetings that record, ", "transcribe every voice and hand everyone the minutes", ", on the client's own server. Live at gosynced.com."],
+    built: [
+      "Each person recorded on a separate track",
+      "Speaker-labelled transcripts in each speaker's language",
+      "Minutes and action items by Gemini",
+      "Stripe checkout and usage billing per meeting hour",
+    ],
+  },
+  {
+    slug: "transword",
+    title: "TransWord",
+    line: "AI translation for documents, audio and video",
+    role: "Lead developer",
+    client: "TransWord",
+    stack: "Python, Django, Next.js",
+    image: "/projects/transword/main.png",
+    big: { value: "3x", label: "Revenue growth over the period I led development" },
+    second: { value: "100+", label: "Languages" },
+    brief: ["I lead development across the Django backend and the Next.js frontend. ", "Revenue grew 3x", " over the period I led it."],
+    built: [
+      "PDF, Word and PowerPoint translation that keeps layout, tables and right-to-left text",
+      "PDF Studio, an in-browser PDF editor with AI editing and redaction",
+      "Video dubbing with speaker detection and batch uploads",
+      "Credit-based billing with SafePay and Paddle",
     ],
   },
   {
@@ -128,25 +165,29 @@ export const spreads: Spread[] = [
   },
   {
     slug: "datahighonlikes",
-    title: "DataHighOnLikes",
-    line: "Influencer data at scale",
+    title: "BitBash",
+    line: "Three data products I built there",
     role: "Full stack developer",
     client: "BitBash",
-    stack: "Python, PostgreSQL, TimescaleDB",
-    placeholder: "data",
-    big: { value: "9.5M+", label: "Influencer profiles" },
+    stack: "Python, PostgreSQL, FastAPI, Next.js",
+    big: { value: "9.5M+", label: "Influencer profiles in DataHighOnLikes" },
     second: { value: "160GB+", label: "In PostgreSQL and TimescaleDB" },
-    brief: ["An influencer data platform ", "collected by parallel Python workers", " into PostgreSQL and TimescaleDB."],
+    brief: ["At BitBash I built ", "DataHighOnLikes, ScraperGlass and Commerce Social", ": influencer data at scale, an Instagram scraper, and TikTok Shop dashboards."],
     built: [
-      "Parallel Python collection workers",
-      "Fault-tolerant pipelines",
-      "A Django REST analytics platform over millions of rows",
+      "Parallel Python workers feeding PostgreSQL and TimescaleDB",
+      "Bulk Instagram extraction with a live tracking dashboard",
       "FastAPI and React dashboards on TikTok Shop data",
+      "A Django REST analytics platform over millions of rows",
+    ],
+    group: [
+      { slug: "datahighonlikes", title: "DataHighOnLikes", line: "9.5M+ profiles, 160GB+", placeholder: "data" },
+      { slug: "scraperglass", title: "ScraperGlass", line: "Instagram scraper", image: "/projects/scraperglass/main.png" },
+      { slug: "commercesocial", title: "Commerce Social", line: "TikTok Shop dashboards", image: "/projects/commercesocial/main.png" },
     ],
   },
 ];
 
-export const moreWork = ["8x-signals", "8x-scout", "8x-referral", "deelmap"];
+export const moreWork = ["8x-signals", "8x-referral", "deelmap", "8x Global"];
 
 export type StoryRow = {
   title: string;
@@ -160,7 +201,7 @@ export const story: StoryRow[] = [
   {
     title: "Freelance, remote clients",
     when: "October 2024 to now",
-    text: "Lead developer at TransWord. Sole developer of HullaWave and Kahlo for 8x, plus most of 8x Signals and 8x Referral, the main build of 8x Scout and Meets. Sole developer of ilmVault for Institutions and of Rislix.",
+    text: "Lead developer at TransWord. Sole developer of HullaWave and Kahlo for 8x, plus most of 8x Signals and 8x Referral, the main build of 8x Scout, and the Sync client app. Sole developer of ilmVault for Institutions and of Rislix.",
     thumb: "/projects/transword/main.png",
   },
   {
@@ -172,7 +213,7 @@ export const story: StoryRow[] = [
   {
     title: "BitBash",
     when: "June 2025 to January 2026",
-    text: "Built DataHighOnLikes, 9.5M+ profiles in PostgreSQL and TimescaleDB, a Django REST analytics platform over millions of rows, and FastAPI and React dashboards on TikTok Shop data.",
+    text: "Built three data products: DataHighOnLikes (9.5M+ profiles in PostgreSQL and TimescaleDB), ScraperGlass, an Instagram scraper, and Commerce Social, FastAPI and React dashboards on TikTok Shop data.",
     thumb: "/projects/commercesocial/main.png",
   },
   {

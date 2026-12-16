@@ -97,6 +97,77 @@ export const projects: Project[] = [
     }
   },
   {
+    title: "8x Scout",
+    category: "SaaS Product",
+    description: "Referral platform for 8x, the creator network behind organic video for consumer brands. Students and new graduates in Türkiye become \"scouts\": they refer brands, get them to book a call with 8x, and earn commission when the deal closes. Tracking who brought in which brand honestly is the whole job, so the right scout gets paid.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Supabase Auth", "TanStack Query", "next-intl"],
+    features: [
+      "Personal referral link and code, with click tracking that ignores link-preview bots",
+      "Brand submissions reviewed by 8x before they become a scout's lead",
+      "Strict link-or-code attribution, with a human review queue for anything unclear",
+      "Deal pipeline (booked, held, won/lost) that creates commissions automatically",
+      "Commission ledger (pending, approved, payable, paid) and a scout wallet",
+      "Four-level career path with onboarding academy and leaderboard",
+      "Role-based admin console with a full audit log",
+      "Bilingual interface in English and Turkish"
+    ],
+    gradient: "from-orange-500/20 to-rose-500/20",
+    borderColor: "border-orange-500/50",
+    url: "https://8x-scout.vercel.app",
+    featured: true,
+    slug: "8x-scout",
+    image: "/projects/8x-scout/main.png",
+    galleryCount: 3,
+    caseStudy: {
+      overview:
+        "A referral platform for an 8x Social pilot in Türkiye that tracks which scout brought in which brand, so the right person gets paid.",
+      problem:
+        "8x wanted outside referrers to source brands, but attribution that guesses will eventually pay the wrong person and cost the scouts' trust.",
+      build: [
+        "Multi-file Prisma schema split by domain (identity, claims, bookings, money, onboarding, authz, ops) with CI-generated migrations.",
+        "Link-or-code attribution with bot-filtered click tracking, replacing weaker matching (email domain, saved contacts) with a human review queue.",
+        "A commission state machine (pending, approved, payable, paid) triggered when a deal is marked won, with every admin change written to the audit log.",
+        "Custom RBAC on top of Supabase Auth, staff invites, scheduled cron jobs, and English/Turkish localisation through next-intl.",
+      ],
+      impact:
+        "A documented pilot platform where every payout can be traced back to a link, a code, or a human decision.",
+      role: "Main developer: data model, attribution logic, scout dashboard and admin console.",
+    }
+  },
+  {
+    title: "Sync",
+    category: "Video meetings",
+    description: "The meeting platform for remote and hybrid teams. Video meetings that record, transcribe every voice and hand everyone the minutes, on your own server.",
+    technologies: ["Python", "Flask", "LiveKit", "Gemini", "Cloudflare R2", "Next.js", "Stripe", "Prisma"],
+    features: [
+      "Each client gets their own server, set up automatically after purchase",
+      "Every person recorded on a separate track, so each line is attributed to the right speaker",
+      "Transcripts in each speaker's own language, plus minutes and action items",
+      "Stripe checkout and usage billing per meeting hour"
+    ],
+    gradient: "from-sky-500/20 to-indigo-500/20",
+    borderColor: "border-sky-500/50",
+    url: "https://www.gosynced.com/",
+    featured: true,
+    slug: "sync",
+    image: "/projects/sync/main.png",
+    galleryCount: 2,
+    caseStudy: {
+      overview:
+        "Sync is the meeting platform for remote and hybrid teams: video meetings that record, transcribe every voice and hand everyone the minutes, on the client's own server. Built for 8x.",
+      problem:
+        "Teams want their meetings recorded and searchable without sending every call through a third-party bot, and some want it all on a server they control.",
+      build: [
+        "The client app: video calls on LiveKit, with each person recorded on a separate track.",
+        "Recordings turned into a video, a speaker-labelled multilingual transcript and minutes by Gemini.",
+        "Buying a plan sets up the client's server automatically (VPS, LiveKit, storage keys and nginx), with a live build-progress page.",
+        "Stripe checkout and usage billing per meeting hour.",
+      ],
+      impact: "Live at gosynced.com.",
+      role: "Sole developer of the client app, and co-developer of the sales site.",
+    }
+  },
+  {
     title: "TransWord",
     category: "SaaS Product",
     description: "AI translation for documents, audio and video in 100+ languages. I am the lead developer; revenue grew 3x over the period I led development.",
@@ -246,6 +317,44 @@ export const projects: Project[] = [
     }
   },
   {
+    title: "8x Referral",
+    category: "SaaS Product",
+    description: "B2B partner programme for consultants, agency owners, and founders who introduce brands to 8x. Partners share a personal link; when a brand books a call through it and signs, they earn 2% of the first three monthly payments. Covers every 8x vertical, with a partner portal, an admin console, and an MCP server so managers can work bookings straight from Claude.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "Supabase Auth", "Model Context Protocol", "GSAP", "Slack API"],
+    features: [
+      "Referral links that credit the partner and open a booking page for the brand",
+      "Partner portal with link and QR code, referral statuses, and payments",
+      "Admin console for partners, bookings, commissions, earnings, team, and audit",
+      "Booking slots pulled live from each manager's Sync availability",
+      "Slack bot that posts each booking and threads every update under it",
+      "Signed payout webhook from the 8x payout gateway",
+      "MCP server with OAuth sign-in from claude.ai and hashed personal API keys",
+      "Scroll-driven GSAP story that follows one introduction from link to payout"
+    ],
+    gradient: "from-zinc-500/20 to-neutral-500/20",
+    borderColor: "border-zinc-400/50",
+    url: "https://8x-referral.vercel.app",
+    featured: true,
+    slug: "8x-referral",
+    image: "/projects/8x-referral/main.png",
+    galleryCount: 2,
+    caseStudy: {
+      overview:
+        "The B2B sibling of 8x Scout. It reuses the same attribution and commission core, and covers all 8x verticals (Social, LinkedIn, Research, Sales, Hiring).",
+      problem:
+        "8x needed one programme where external partners could refer brands to any product, with bookings, manager handoffs, partner updates, and payouts handled without manual tracking.",
+      build: [
+        "An MCP server over Streamable HTTP with its own OAuth endpoints and per-key rate limiting, so managers can find, claim, assign, and update bookings from Claude.",
+        "MCP writes go through the same booking service as the admin UI, so stage rules, audit rows, commissions, and partner emails behave the same whichever way an update arrives.",
+        "Integration with the Sync MCP server for live availability and scheduling, with encrypted per-manager tokens and a fixed-slot fallback.",
+        "Slack threaded booking alerts, Resend email templates, Google Meet OAuth, and a signed payout webhook feeding an outbox delivery service.",
+      ],
+      impact:
+        "Managers can work bookings from the admin console or directly from Claude, and partners are kept informed by email at each stage.",
+      role: "Built most of it: partner portal, admin console, booking flow, integrations and MCP server.",
+    }
+  },
+  {
     title: "Deelmap",
     category: "SaaS Product",
     description: "A wholesale real-estate marketplace with a buyer portal, seller app, admin panel and React Native app, deployed as 5+ services with CI/CD. AI reads incoming emails and texts and turns them into listings.",
@@ -285,129 +394,8 @@ export const projects: Project[] = [
     }
   },
   {
-    title: "8x Scout",
-    category: "SaaS Product",
-    description: "Referral platform for 8x, the creator network behind organic video for consumer brands. Students and new graduates in Türkiye become \"scouts\": they refer brands, get them to book a call with 8x, and earn commission when the deal closes. Tracking who brought in which brand honestly is the whole job, so the right scout gets paid.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Supabase Auth", "TanStack Query", "next-intl"],
-    features: [
-      "Personal referral link and code, with click tracking that ignores link-preview bots",
-      "Brand submissions reviewed by 8x before they become a scout's lead",
-      "Strict link-or-code attribution, with a human review queue for anything unclear",
-      "Deal pipeline (booked, held, won/lost) that creates commissions automatically",
-      "Commission ledger (pending, approved, payable, paid) and a scout wallet",
-      "Four-level career path with onboarding academy and leaderboard",
-      "Role-based admin console with a full audit log",
-      "Bilingual interface in English and Turkish"
-    ],
-    gradient: "from-orange-500/20 to-rose-500/20",
-    borderColor: "border-orange-500/50",
-    url: "https://8x-scout.vercel.app",
-    featured: true,
-    slug: "8x-scout",
-    image: "/projects/8x-scout/main.png",
-    galleryCount: 3,
-    caseStudy: {
-      overview:
-        "A referral platform for an 8x Social pilot in Türkiye that tracks which scout brought in which brand, so the right person gets paid.",
-      problem:
-        "8x wanted outside referrers to source brands, but attribution that guesses will eventually pay the wrong person and cost the scouts' trust.",
-      build: [
-        "Multi-file Prisma schema split by domain (identity, claims, bookings, money, onboarding, authz, ops) with CI-generated migrations.",
-        "Link-or-code attribution with bot-filtered click tracking, replacing weaker matching (email domain, saved contacts) with a human review queue.",
-        "A commission state machine (pending, approved, payable, paid) triggered when a deal is marked won, with every admin change written to the audit log.",
-        "Custom RBAC on top of Supabase Auth, staff invites, scheduled cron jobs, and English/Turkish localisation through next-intl.",
-      ],
-      impact:
-        "A documented pilot platform where every payout can be traced back to a link, a code, or a human decision.",
-      role: "Main developer: data model, attribution logic, scout dashboard and admin console.",
-    }
-  },
-  {
-    title: "8x Referral",
-    category: "SaaS Product",
-    description: "B2B partner programme for consultants, agency owners, and founders who introduce brands to 8x. Partners share a personal link; when a brand books a call through it and signs, they earn 2% of the first three monthly payments. Covers every 8x vertical, with a partner portal, an admin console, and an MCP server so managers can work bookings straight from Claude.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "Supabase Auth", "Model Context Protocol", "GSAP", "Slack API"],
-    features: [
-      "Referral links that credit the partner and open a booking page for the brand",
-      "Partner portal with link and QR code, referral statuses, and payments",
-      "Admin console for partners, bookings, commissions, earnings, team, and audit",
-      "Booking slots pulled live from each manager's 8x Meets availability",
-      "Slack bot that posts each booking and threads every update under it",
-      "Signed payout webhook from the 8x payout gateway",
-      "MCP server with OAuth sign-in from claude.ai and hashed personal API keys",
-      "Scroll-driven GSAP story that follows one introduction from link to payout"
-    ],
-    gradient: "from-zinc-500/20 to-neutral-500/20",
-    borderColor: "border-zinc-400/50",
-    url: "https://8x-referral.vercel.app",
-    featured: true,
-    slug: "8x-referral",
-    image: "/projects/8x-referral/main.png",
-    galleryCount: 2,
-    caseStudy: {
-      overview:
-        "The B2B sibling of 8x Scout. It reuses the same attribution and commission core, and covers all 8x verticals (Social, LinkedIn, Research, Sales, Hiring).",
-      problem:
-        "8x needed one programme where external partners could refer brands to any product, with bookings, manager handoffs, partner updates, and payouts handled without manual tracking.",
-      build: [
-        "An MCP server over Streamable HTTP with its own OAuth endpoints and per-key rate limiting, so managers can find, claim, assign, and update bookings from Claude.",
-        "MCP writes go through the same booking service as the admin UI, so stage rules, audit rows, commissions, and partner emails behave the same whichever way an update arrives.",
-        "Integration with the 8x Meets MCP server for live availability and scheduling, with encrypted per-manager tokens and a fixed-slot fallback.",
-        "Slack threaded booking alerts, Resend email templates, Google Meet OAuth, and a signed payout webhook feeding an outbox delivery service.",
-      ],
-      impact:
-        "Managers can work bookings from the admin console or directly from Claude, and partners are kept informed by email at each stage.",
-      role: "Built most of it: partner portal, admin console, booking flow, integrations and MCP server.",
-    }
-  },
-  {
-    title: "Meets",
-    category: "Video meetings",
-    description: "Self-hosted video meetings. Buying a plan sets up a server for that client automatically, and each meeting is recorded and turned into a transcript and minutes.",
-    technologies: ["Python", "Flask", "LiveKit", "Gemini", "Cloudflare R2", "Next.js", "Stripe"],
-    features: [
-      "A server per client, set up automatically after purchase",
-      "Recordings per track, transcripts and AI minutes",
-      "Stripe checkout and usage billing per meeting hour"
-    ],
-    gradient: "from-sky-500/20 to-indigo-500/20",
-    borderColor: "border-sky-500/50",
-    url: null,
-    featured: false
-  },
-  {
-    title: "ilmVault Thinking Agents",
-    category: "EdTech / AI",
-    description: "Twelve AI study tools inside ilmVault (mind maps, timelines, cause and effect and more) that check their answers against the source text.",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "LLM agents"],
-    features: [
-      "12 AI study tools",
-      "Every claim checked against the source text",
-      "Thinkatoo, the in-app thinking coach"
-    ],
-    gradient: "from-emerald-500/20 to-green-500/20",
-    borderColor: "border-emerald-500/50",
-    url: null,
-    featured: false
-  },
-  {
-    title: "8x Global",
-    category: "Internal sales platform",
-    description: "The 8x sales-ops platform. I worked on bringing the lead pipeline into the CRM: inbound lead routing, ICPs and hiring roundups.",
-    technologies: ["Next.js", "Supabase", "Prisma", "OpenAI"],
-    features: [
-      "Lead pipeline inside the CRM",
-      "Inbound lead routing and ICPs",
-      "Hiring roundups"
-    ],
-    gradient: "from-zinc-500/20 to-neutral-500/20",
-    borderColor: "border-zinc-400/50",
-    url: null,
-    featured: false
-  },
-  {
     title: "DataHighOnLikes",
-    category: "Data platform",
+    category: "Data product, BitBash",
     description: "An influencer data platform with 9.5M+ profiles (160GB+) in PostgreSQL and TimescaleDB, collected by parallel Python workers. Built at BitBash.",
     technologies: ["Python", "PostgreSQL", "TimescaleDB", "Parallel workers"],
     features: [
@@ -437,8 +425,41 @@ export const projects: Project[] = [
     }
   },
   {
+    title: "ScraperGlass",
+    category: "Data product, BitBash",
+    description: "Instagram data extraction and analysis with bulk jobs, filtering and a live tracking dashboard.",
+    technologies: ["Next.js", "TypeScript", "React", "Python", "Backend APIs"],
+    features: [
+      "Bulk Instagram extraction jobs",
+      "Real-time tracking dashboard",
+      "Advanced filtering and search",
+      "Multi-user support with secure authentication",
+      "Automated data storage and processing"
+    ],
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    borderColor: "border-blue-500/50",
+    url: "https://www.scraperglass.com/",
+    featured: true,
+    slug: "scraperglass",
+    image: "/projects/scraperglass/main.png",
+    galleryCount: 1,
+    caseStudy: {
+      overview:
+        "An Instagram scraper built at BitBash: bulk extraction jobs, filtering and a live tracking dashboard.",
+      problem:
+        "Teams need large-scale social data for lead generation and market analysis, but manual collection does not scale.",
+      build: [
+        "Bulk Instagram data extraction with a real-time tracking dashboard.",
+        "Advanced filtering and search across large datasets.",
+        "Multi-user support with secure authentication and automated storage and processing.",
+      ],
+      impact: "Live at scraperglass.com.",
+      role: "Full stack developer at BitBash.",
+    }
+  },
+  {
     title: "Commerce Social",
-    category: "SaaS Product",
+    category: "Data product, BitBash",
     description: "FastAPI and React dashboards for TikTok Shop partners: finance analytics, inventory alerts and creator management. Built at BitBash.",
     technologies: ["FastAPI", "Python", "React", "JavaScript", "TikTok Shop APIs"],
     features: [
@@ -451,7 +472,7 @@ export const projects: Project[] = [
     gradient: "from-orange-500/20 to-red-500/20",
     borderColor: "border-orange-500/50",
     url: "https://dashboard.commercesocial.co/",
-    featured: false,
+    featured: true,
     slug: "commercesocial",
     image: "/projects/commercesocial/main.png",
     galleryCount: 0,
@@ -465,42 +486,39 @@ export const projects: Project[] = [
         "Finance analytics, inventory alerts, and creator and sample management.",
         "A FastAPI and React application integrating TikTok Shop APIs for real-time reporting.",
       ],
-      impact: "Operational dashboards that turn shop, creator, and transaction data into decisions.",
-      role: "Full-stack developer: FastAPI backend and React frontend.",
+      impact: "Live at dashboard.commercesocial.co.",
+      role: "Full stack developer at BitBash: FastAPI backend and React frontend.",
     }
   },
   {
-    title: "ScraperGlass",
-    category: "SaaS Product",
-    description: "Instagram data extraction and analysis with bulk jobs, filtering and a live tracking dashboard.",
-    technologies: ["Next.js", "TypeScript", "React", "Python", "Backend APIs"],
+    title: "ilmVault Thinking Agents",
+    category: "EdTech / AI",
+    description: "Twelve AI study tools inside ilmVault (mind maps, timelines, cause and effect and more) that check their answers against the source text.",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "LLM agents"],
     features: [
-      "Bulk Instagram data extraction",
-      "Real-time tracking dashboard",
-      "Advanced filtering and search",
-      "Multi-user support with secure authentication",
-      "Automated data storage and processing"
+      "12 AI study tools",
+      "Every claim checked against the source text",
+      "Thinkatoo, the in-app thinking coach"
     ],
-    gradient: "from-blue-500/20 to-cyan-500/20",
-    borderColor: "border-blue-500/50",
-    url: "https://www.scraperglass.com/",
-    featured: false,
-    slug: "scraperglass",
-    image: "/projects/scraperglass/main.png",
-    galleryCount: 1,
-    caseStudy: {
-      overview:
-        "An enterprise Instagram data extraction and analysis platform with bulk operations, advanced filtering, and real-time tracking.",
-      problem:
-        "Teams need large-scale social data for lead generation and market analysis, but manual collection does not scale.",
-      build: [
-        "Bulk Instagram data extraction with a real-time tracking dashboard.",
-        "Advanced filtering and search across large datasets.",
-        "Multi-user support with secure authentication and automated storage and processing.",
-      ],
-      impact: "Reliable, high-throughput data extraction that powers business intelligence.",
-      role: "Full-stack developer.",
-    }
+    gradient: "from-emerald-500/20 to-green-500/20",
+    borderColor: "border-emerald-500/50",
+    url: null,
+    featured: true
+  },
+  {
+    title: "8x Global",
+    category: "Internal sales platform",
+    description: "The 8x sales-ops platform. I worked on bringing the lead pipeline into the CRM: inbound lead routing, ICPs and hiring roundups.",
+    technologies: ["Next.js", "Supabase", "Prisma", "OpenAI"],
+    features: [
+      "Lead pipeline inside the CRM",
+      "Inbound lead routing and ICPs",
+      "Hiring roundups"
+    ],
+    gradient: "from-zinc-500/20 to-neutral-500/20",
+    borderColor: "border-zinc-400/50",
+    url: null,
+    featured: false
   },
   {
     title: "Fiscal - Smart Financial Freedom Advisor",
