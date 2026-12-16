@@ -7,13 +7,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-azure-three-42.vercel.app"),
   title: "Yousaf Zahid | Full Stack Python Developer",
   description:
-    "Full stack developer. Sole developer of four products, lead developer on a translation platform that tripled its revenue, about 4,000 commits across 15+ products. Python (Django, FastAPI) and React/Next.js.",
+    "Full stack developer. Sole developer of four products, lead developer on a translation platform that tripled its revenue. Picks up products fast and keeps them growing. Python (Django, FastAPI) and React/Next.js.",
   keywords:
     "Full Stack Developer, Next.js, React, Node.js, Python, Django, FastAPI, SaaS, AI, Pakistan, Yousaf Zahid",
   openGraph: {
     title: "Yousaf Zahid | Full Stack Python Developer",
     description:
-      "Sole developer of four products. About 4,000 commits across 15+ products in 2+ years.",
+      "Sole developer of four products. Lead developer on a translation platform that tripled its revenue.",
     url: "/",
     siteName: "Yousaf Zahid",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yousaf Zahid | Full Stack Python Developer",
     description:
-      "Sole developer of four products. About 4,000 commits across 15+ products in 2+ years.",
+      "Sole developer of four products. Lead developer on a translation platform that tripled its revenue.",
   },
 };
 

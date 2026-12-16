@@ -12,7 +12,7 @@ const stack = ["Python", "Django", "FastAPI", "React", "Next.js", "TypeScript", 
 
 const stats = [
   { value: "2+ yrs", label: "Shipping production software" },
-  { value: "~4,000", label: "Commits" },
+  { value: "3x", label: "Revenue growth at TransWord" },
   { value: "15+", label: "Products worked on" },
   { value: "4", label: "Products as sole developer" },
 ];

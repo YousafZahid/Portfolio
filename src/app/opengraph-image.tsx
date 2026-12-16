@@ -37,7 +37,7 @@ export default function OpengraphImage() {
             Yousaf Zahid
           </div>
           <div style={{ color: "#a1a1aa", fontSize: 34, marginTop: 20, maxWidth: 900 }}>
-            Sole developer of four products. About 4,000 commits across 15+ products.
+            Sole developer of four products. Tripled a product's revenue as lead developer.
           </div>
         </div>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>

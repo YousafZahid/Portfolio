@@ -21,7 +21,7 @@ const highlights = [
   {
     title: "AI-assisted workflow",
     description:
-      "I build with Claude Code and coding agents every day. About 4,000 commits in 2+ years.",
+      "I pick up a new codebase fast and start shipping within days, and I build with Claude Code and coding agents every day.",
   },
 ];
 
