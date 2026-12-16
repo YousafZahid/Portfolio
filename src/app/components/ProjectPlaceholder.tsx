@@ -1,9 +1,9 @@
 // Drawn in code for products that have no screenshot in the repo yet.
 // Each one shows what the product does, not a fake interface: clips cut from a stream, scenes with narration,
-// rows of data collected by workers. Ink, paper and one orange, like the rest of the site.
+// rows of data collected by workers. Black, cream and one yellow, like the rest of the site.
 
-const ORANGE = "#e65018";
-const PAPER = "#eeeeec";
+const ORANGE = "#f1b33c";
+const PAPER = "#eeebe4";
 
 const peaks = [3, 4, 3, 5, 4, 6, 5, 9, 14, 11, 6, 4, 3, 4, 5, 4, 3, 5, 7, 12, 16, 13, 8, 5, 4, 3, 4, 3, 5, 4, 6, 10, 15, 12, 7, 4, 3, 4, 3, 4];
 const clipRanges = [
@@ -16,14 +16,14 @@ function Clips() {
   const barW = 640 / peaks.length;
   return (
     <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="640" height="400" fill="#111110" />
+      <rect width="640" height="400" fill="#161815" />
       {clipRanges.map(([a], i) => {
         const x = 150 + i * 120;
         return (
           <g key={i}>
             <rect x={x} y={40} width={92} height={164} rx={6} fill={i === 1 ? ORANGE : PAPER} fillOpacity={i === 1 ? 1 : 0.08} stroke={PAPER} strokeOpacity={i === 1 ? 0 : 0.3} />
-            <rect x={x + 10} y={174} width={44} height={6} rx={3} fill={i === 1 ? "#111110" : PAPER} fillOpacity={0.5} />
-            <rect x={x + 10} y={186} width={64} height={6} rx={3} fill={i === 1 ? "#111110" : PAPER} fillOpacity={0.25} />
+            <rect x={x + 10} y={174} width={44} height={6} rx={3} fill={i === 1 ? "#161815" : PAPER} fillOpacity={0.5} />
+            <rect x={x + 10} y={186} width={64} height={6} rx={3} fill={i === 1 ? "#161815" : PAPER} fillOpacity={0.25} />
             <path d={`M${x + 46} 204 L${(a + 2) * barW} 262`} stroke={ORANGE} strokeOpacity={0.6} strokeDasharray="3 4" />
           </g>
         );
@@ -42,7 +42,7 @@ function Storyboard() {
   const wave = Array.from({ length: 64 }, (_, i) => 4 + Math.abs(Math.sin(i * 0.55) * 14 + Math.sin(i * 1.7) * 6));
   return (
     <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="640" height="400" fill="#111110" />
+      <rect width="640" height="400" fill="#161815" />
       <rect x={60} y={52} width={300} height={10} rx={5} fill={PAPER} fillOpacity={0.55} />
       <rect x={60} y={72} width={200} height={10} rx={5} fill={PAPER} fillOpacity={0.25} />
       {[0, 1, 2, 3].map((i) => {
@@ -50,8 +50,8 @@ function Storyboard() {
         return (
           <g key={i}>
             <rect x={x} y={118} width={118} height={130} rx={4} fill={i === 2 ? ORANGE : PAPER} fillOpacity={i === 2 ? 1 : 0.07} stroke={PAPER} strokeOpacity={i === 2 ? 0 : 0.28} />
-            <circle cx={x + 40 + (i % 2) * 30} cy={168} r={18 + i * 3} fill={i === 2 ? "#111110" : PAPER} fillOpacity={i === 2 ? 0.85 : 0.2 + i * 0.06} />
-            <path d={`M${x + 12} 232 Q${x + 59} ${200 - i * 6} ${x + 106} 232`} stroke={i === 2 ? "#111110" : PAPER} strokeOpacity={0.6} fill="none" strokeWidth={2} />
+            <circle cx={x + 40 + (i % 2) * 30} cy={168} r={18 + i * 3} fill={i === 2 ? "#161815" : PAPER} fillOpacity={i === 2 ? 0.85 : 0.2 + i * 0.06} />
+            <path d={`M${x + 12} 232 Q${x + 59} ${200 - i * 6} ${x + 106} 232`} stroke={i === 2 ? "#161815" : PAPER} strokeOpacity={0.6} fill="none" strokeWidth={2} />
           </g>
         );
       })}
@@ -67,7 +67,7 @@ function Data() {
   const rows = 14;
   return (
     <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="640" height="400" fill="#111110" />
+      <rect width="640" height="400" fill="#161815" />
       {/* parallel workers feeding the table */}
       {[0, 1, 2, 3].map((w) => (
         <g key={w}>

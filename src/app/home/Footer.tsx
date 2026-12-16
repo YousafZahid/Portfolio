@@ -1,24 +1,32 @@
 import Link from "next/link";
 import { contact } from "../content";
+import { Logo } from "../components/Navbar";
 
 export default function Footer() {
   return (
-    <footer className="ink-field mt-0 overflow-hidden pt-16 md:pt-24">
+    <footer className="relative overflow-hidden border-t border-[var(--line)] bg-[var(--bg-2)] bg-[url('/img/grain-light.png'),radial-gradient(50%_90%_at_50%_120%,rgba(241,179,60,0.12),transparent_70%)] bg-[length:160px_160px,100%_100%] pt-16 md:pt-24">
       <div className="wrap">
-        <p className="tag !text-[#8a8a85]">(the fastest way to reach me)</p>
+        <p className="kicker">
+          <span className="hl">$</span> mail yousaf
+        </p>
         <a href={`mailto:${contact.email}`} className="mt-4 block overflow-hidden" aria-label={`Email ${contact.email}`}>
-          <span data-reveal="climb" className="display block whitespace-nowrap text-[8.4vw] leading-[0.95] hover:text-[var(--orange)] transition-colors">
-            {contact.email}
+          <span className="block whitespace-nowrap text-[7.2vw] font-bold leading-[1] tracking-[-0.05em] transition-colors hover:text-[var(--yellow)] xl:text-[94px]">
+            {contact.email.split("@")[0]}
+            <span className="hl">@</span>
+            {contact.email.split("@")[1]}
           </span>
         </a>
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 py-8 text-[13px] text-[#a9a9a4] md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Yousaf Zahid</span>
+        <div className="mt-14 flex flex-col gap-5 border-t border-[var(--line)] py-8 text-[13.5px] text-[var(--muted)] md:flex-row md:items-center md:justify-between">
+          <span className="flex items-center gap-4">
+            <Logo />
+            <span>© {new Date().getFullYear()} Yousaf Zahid · Lahore, Pakistan · UTC+5</span>
+          </span>
           <nav className="flex flex-wrap gap-6" aria-label="Footer">
-            <Link href="/#work" className="hover:text-white">Work</Link>
-            <Link href="/projects" className="hover:text-white">Archive</Link>
-            <a href={contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
-            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
-            <a href={contact.cv} download className="hover:text-white">CV</a>
+            <Link href="/#work" className="hover:text-[var(--text)]">Work</Link>
+            <Link href="/projects" className="hover:text-[var(--text)]">Archive</Link>
+            <a href={contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text)]">GitHub</a>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text)]">LinkedIn</a>
+            <a href={contact.cv} download className="hover:text-[var(--text)]">CV</a>
           </nav>
         </div>
       </div>

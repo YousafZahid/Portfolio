@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { projects, type Project } from "../data/projects";
-import ProjectPlaceholder from "../components/ProjectPlaceholder";
+import { TermCard, Win } from "../components/Win";
 import Footer from "../home/Footer";
 
 const filters = [
@@ -14,17 +13,21 @@ const filters = [
 ] as const;
 
 function Thumb({ p }: { p: Project }) {
-  if (p.image) {
-    return <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]" />;
+  if (p.image || p.placeholder) {
+    return (
+      <Win
+        url={p.url}
+        label={p.title.toLowerCase()}
+        image={p.image}
+        placeholder={p.placeholder}
+        alt={`${p.title} screenshot`}
+        sizes="(min-width: 768px) 46vw, 100vw"
+        reveal={false}
+        className="transition-colors group-hover:border-[var(--line-2)]"
+      />
+    );
   }
-  if (p.placeholder) return <ProjectPlaceholder kind={p.placeholder} />;
-  // no picture: a poster with the name, so the grid has no holes
-  return (
-    <div className="ink-field flex h-full w-full flex-col justify-between p-5 md:p-7">
-      <span className="text-[12px] text-[#a9a9a4]">{p.category}</span>
-      <span className="display text-[44px] md:text-[64px] leading-[0.88]">{p.title}</span>
-    </div>
-  );
+  return <TermCard title={p.title} category={p.category} />;
 }
 
 export default function ProjectsPage() {
@@ -33,29 +36,39 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <main className="wrap pt-28 md:pt-32 pb-24 md:pb-36">
-        <h1 className="display text-[24vw] md:text-[15vw] xl:text-[216px] fade-in">Work archive</h1>
-        <div className="mt-4 grid gap-4 md:grid-cols-12">
-          <p className="md:col-span-5 md:col-start-5 text-[15px] leading-relaxed text-[var(--muted)]">
+      <main className="wrap pt-28 pb-24 md:pt-36 md:pb-32">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <span className="path boot">archive</span>
+            <h1 className="h-hero mt-5 !text-[clamp(44px,6vw,84px)]">
+              <span className="line-mask"><span className="line-in" style={{ ["--d" as string]: "80ms" }}>Everything I&apos;ve</span></span>
+              <span className="line-mask"><span className="line-in accent" style={{ ["--d" as string]: "160ms" }}>worked on.</span></span>
+            </h1>
+          </div>
+          <p className="boot text-[15px] leading-relaxed text-[var(--muted)] md:col-span-4 md:pb-3" style={{ ["--d" as string]: "260ms" }}>
             Client products, earlier jobs and university projects. Each card says what I did on it.
           </p>
-          <p className="md:col-span-3 md:text-right text-[12px] text-[var(--muted-2)]">{projects.length} projects</p>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2 border-y border-[var(--line)] py-4" role="tablist" aria-label="Filter">
-          {filters.map((x) => (
-            <button
-              key={x.id}
-              role="tab"
-              aria-selected={f === x.id}
-              onClick={() => setF(x.id)}
-              className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                f === x.id ? "bg-[var(--ink)] text-[var(--paper)]" : "border border-[var(--line-strong)] hover:border-[var(--ink)]"
-              }`}
-            >
-              {x.label}
-            </button>
-          ))}
+        <div className="boot mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--line)] py-4" style={{ ["--d" as string]: "320ms" }}>
+          <div className="flex flex-wrap gap-1 rounded-full border border-[var(--line-2)] p-1" role="tablist" aria-label="Filter">
+            {filters.map((x) => (
+              <button
+                key={x.id}
+                role="tab"
+                aria-selected={f === x.id}
+                onClick={() => setF(x.id)}
+                className={`rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${
+                  f === x.id ? "bg-[var(--yellow)] text-[var(--yellow-ink)]" : "text-[var(--text-2)] hover:text-[var(--text)]"
+                }`}
+              >
+                {x.label}
+              </button>
+            ))}
+          </div>
+          <span className="kicker">
+            {list.length} of {projects.length} projects
+          </span>
         </div>
 
         <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2">
@@ -63,17 +76,15 @@ export default function ProjectsPage() {
             const href = p.slug ? `/projects/${p.slug}` : p.url;
             const inner = (
               <>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--paper-3)]">
-                  <Thumb p={p} />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-4 text-[13px]">
+                <Thumb p={p} />
+                <div className="mt-4 flex items-baseline justify-between gap-4 text-[14px]">
                   <span>
-                    <span className="tag mr-2">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mono mr-2 text-[12px] text-[var(--yellow)]">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-medium">{p.title}</span>
                   </span>
-                  <span className="text-right text-[var(--muted)]">{p.category}</span>
+                  <span className="mono text-right text-[11.5px] text-[var(--muted)]">{p.category}</span>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-[var(--muted)]">{p.description}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">{p.description}</p>
               </>
             );
             return href ? (
@@ -81,7 +92,9 @@ export default function ProjectsPage() {
                 {inner}
               </Link>
             ) : (
-              <div key={p.title} className="group">{inner}</div>
+              <div key={p.title} className="group">
+                {inner}
+              </div>
             );
           })}
         </div>

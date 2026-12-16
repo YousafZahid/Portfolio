@@ -1,51 +1,56 @@
-import Image from "next/image";
-import { heroStats, meta, positioning } from "../content";
-import { CountUp } from "../components/CountUp";
-import { Words } from "../components/Words";
+import { clients, faq, meta, positioning } from "../content";
 
-function Stat({ value, label, accent }: { value: string; label: string; accent: boolean }) {
-  const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
-  return (
-    <div className="border-t border-[var(--line-strong)] pt-4">
-      <div className={`display text-[64px] md:text-[96px] leading-[0.9] ${accent ? "text-[var(--orange)]" : ""}`}>
-        {m ? <CountUp to={Number(m[1])} suffix={m[2]} /> : value}
-      </div>
-      <p className="mt-2 max-w-[200px] text-[13px] leading-snug text-[var(--muted)]">{label}</p>
-    </div>
-  );
-}
+// whoami, printed the way the hero's feed prints products
+const rows: [string, string][] = [
+  ...meta.map((m) => [m.label.toLowerCase(), m.value] as [string, string]),
+  ["works in", faq[2].a],
+  ["open to", faq[1].a.replace("Both. ", "")],
+];
 
 export default function About() {
   return (
-    <section id="about" className="wrap scroll-mt-20 py-24 md:py-36">
-      <div className="grid gap-10 md:grid-cols-12">
-        <span className="tag md:col-span-2">(about)</span>
-
-        {/* a small picture of the work instead of a portrait, until Yousaf sends one */}
-        <div data-reveal="frame" className="relative aspect-[4/5] w-[180px] md:w-auto overflow-hidden rounded-[4px] bg-[var(--paper-3)] md:col-span-3">
-          <Image src="/projects/ilmvault/1.png" alt="ilmVault for Institutions, built by Yousaf" fill sizes="(min-width: 768px) 25vw, 180px" className="frame-img object-cover object-left-top" />
+    <section id="about" className="wrap scroll-mt-20 py-24 md:py-32">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <span className="path">about</span>
+          <p data-reveal="head" className="mt-6 text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] md:text-[42px]">
+            {positioning.lead} <span className="hl">{positioning.body}</span>{" "}
+            <span className="text-[var(--muted)]">{positioning.tail}</span>
+          </p>
         </div>
 
-        <div className="md:col-span-7">
-          <p data-reveal="words" className="text-[28px] md:text-[44px] font-medium leading-[1.08] tracking-[-0.02em]">
-            <Words text={positioning.lead} />{" "}
-            <Words text={positioning.body} offset={8} className="hl" />{" "}
-            <Words text={positioning.tail} offset={24} className="dim" />
-          </p>
-          <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {meta.map((m) => (
-              <div key={m.label} data-reveal="rise">
-                <dt className="tag">{m.label}</dt>
-                <dd className="mt-1 text-[14px] font-medium">{m.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="lg:col-span-5 lg:pt-12">
+          <div data-reveal="rise" className="panel overflow-hidden rounded-[14px]">
+            <div className="flex h-[42px] items-center gap-3 border-b border-[var(--line)] bg-[var(--bg-2)] px-4">
+              <span className="win-dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="kicker">
+                <span className="hl">$</span> whoami
+              </span>
+            </div>
+            <dl className="divide-y divide-[var(--line)]">
+              {rows.map(([k, v], i) => (
+                <div key={k} data-reveal="type" style={{ ["--r" as string]: i * 4 }} className="grid grid-cols-[104px_1fr] gap-4 px-4 py-3.5">
+                  <dt className="mono text-[12px] text-[var(--muted)]">{k}</dt>
+                  <dd className="text-[14px] leading-snug">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
 
-      <div className="mt-20 md:mt-28 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-        {heroStats.map((s, i) => (
-          <Stat key={s.label} value={s.value} label={s.label} accent={i === 1} />
+      <div className="mt-16 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-[var(--line)] pt-6 md:mt-20">
+        <span className="kicker mr-3">clients and teams</span>
+        {clients.map((c, i) => (
+          <span key={c} data-reveal="rise" style={{ ["--r" as string]: i * 2 }} className="mono rounded-[6px] border border-[var(--line-2)] px-3 py-1.5 text-[14px] text-[var(--text-2)]">
+            <span className="hl">[</span>
+            {c}
+            <span className="hl">]</span>
+          </span>
         ))}
       </div>
     </section>

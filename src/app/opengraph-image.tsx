@@ -14,23 +14,28 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#eeeeec",
+          background: "#111111",
           padding: "64px 72px",
           fontFamily: "sans-serif",
-          color: "#0a0a0a",
+          color: "#eeebe4",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#5c5c58" }}>
-          <span>Full stack developer</span>
-          <span>yousafz.com</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8f8e87" }}>
+          <span style={{ display: "flex" }}>
+            <span style={{ color: "#f1b33c" }}>[</span>yousaf<span style={{ color: "#f1b33c" }}>]</span>
+          </span>
+          <span>full stack developer</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 150, fontWeight: 900, lineHeight: 0.9, letterSpacing: -4, textTransform: "uppercase" }}>Yousaf Zahid</div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 28, maxWidth: 1000 }}>
+          <div style={{ display: "flex", fontSize: 104, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>I build products</div>
+          <div style={{ display: "flex", fontSize: 104, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>
+            and keep them&nbsp;<span style={{ color: "#f1b33c", fontStyle: "italic" }}>growing.</span>
+          </div>
+          <div style={{ display: "flex", fontSize: 30, marginTop: 32, maxWidth: 1000, color: "#c4c1b9" }}>
             Sole developer of four products. Lead developer on a translation platform whose revenue grew 3x.
           </div>
         </div>
-        <div style={{ display: "flex", height: 10, background: "#e65018", width: 220 }} />
+        <div style={{ display: "flex", fontSize: 22, color: "#8f8e87" }}>Yousaf Zahid · Lahore, Pakistan</div>
       </div>
     ),
     { ...size }
