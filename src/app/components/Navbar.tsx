@@ -3,81 +3,94 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
+  { href: "/#about", label: "About me" },
   { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
   { href: "/#story", label: "Story" },
   { href: "/projects", label: "Archive" },
+  { href: "/#contact", label: "Contact" },
 ];
 
+/** The mark: two brackets that make a Y and a Z, drawn so it reads on the lilac field and on night alike. */
+export function Mark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#0e0b2e" />
+      <path d="M8 8h5l3 5 3-5h5l-6 9v7h-4v-7z" fill="#c9bdf8" />
+      <path d="M17 21h7v3h-7z" fill="#98bdf7" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? "bg-[var(--paper)] border-b border-[var(--line)]" : "border-b border-transparent"
-      }`}
-    >
-      <div className="wrap flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="text-[15px] font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          Yousaf Zahid
-        </Link>
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+        <div className="wrap flex items-center justify-between pt-4 md:pt-5">
+          <Link href="/" onClick={() => setOpen(false)} className="pointer-events-auto" aria-label="Yousaf Zahid, home">
+            <Mark className="h-9 w-9" />
+          </Link>
+          <div className="pointer-events-auto flex items-center gap-2">
+            <Link href="/#contact" className="hidden sm:inline-flex h-9 items-center rounded-full bg-[var(--ink)] px-4 text-[13px] font-semibold text-[var(--lilac)]">
+              Let&apos;s talk
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ink)]"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              <span className="relative block h-[10px] w-4">
+                <span className={`absolute left-0 h-[1.5px] w-4 bg-[var(--lilac)] transition-transform duration-300 ${open ? "top-[4px] rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 h-[1.5px] w-4 bg-[var(--lilac)] transition-transform duration-300 ${open ? "top-[4px] -rotate-45" : "top-[8px]"}`} />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm" aria-label="Main">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
-              {l.label}
+      {/* the reference's menu: night, big rows, a lilac band behind the row you are on */}
+      <div
+        className={`night fixed inset-0 z-40 flex flex-col justify-between pt-24 pb-8 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] ${
+          open ? "opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <nav className="bars wrap" aria-label="Main">
+          {links.map((l, i) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              data-first={i === 0 ? "" : undefined}
+              className="bar-row display block border-b border-[var(--hair)] py-2 text-center text-[32px] md:text-[44px] leading-[1.1] tracking-[-0.03em] text-[var(--pale)]"
+            >
+              <span>{l.label}</span>
             </Link>
           ))}
         </nav>
-
-        <div className="hidden md:flex items-center gap-5">
-          <span className="flex items-center gap-2 text-[13px] text-[var(--muted)]">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Available for work
-          </span>
-          <Link href="/#contact" className="btn-ink !h-10">
-            Let&apos;s talk
-          </Link>
+        <div className="wrap flex flex-wrap items-end justify-between gap-4">
+          <span className="text-[14px] text-[var(--pale-2)]">Yousaf Zahid, full stack developer</span>
+          <div className="flex gap-3">
+            <a href="/Yousaf-Zahid-CV.pdf" download className="btn-ghost">Download CV</a>
+            <Link href="/#contact" onClick={() => setOpen(false)} className="btn-lilac">Let&apos;s talk</Link>
+          </div>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden -mr-2 flex h-11 w-11 items-center justify-center"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          <span className="relative block h-3 w-6">
-            <span className={`absolute left-0 h-[2px] w-6 bg-[var(--ink)] transition-transform duration-300 ${open ? "top-[5px] rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-[2px] w-6 bg-[var(--ink)] transition-transform duration-300 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`} />
-          </span>
-        </button>
       </div>
-
-      {open && (
-        <div className="md:hidden border-t border-[var(--line)] bg-[var(--paper)]">
-          <nav className="wrap flex flex-col py-2" aria-label="Mobile">
-            {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-3 text-[40px] border-b border-[var(--line)] last:border-0">
-                {l.label}
-              </Link>
-            ))}
-            <div className="flex gap-3 py-5">
-              <a href="/Yousaf-Zahid-CV.pdf" download className="btn-line flex-1 justify-center">Download CV</a>
-              <Link href="/#contact" onClick={() => setOpen(false)} className="btn-ink flex-1 justify-center">Let&apos;s talk</Link>
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
+    </>
   );
 }

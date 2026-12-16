@@ -1,65 +1,83 @@
 import Image from "next/image";
 import { story, toolbox } from "../content";
+import { Mark } from "../components/Navbar";
+
+// Story: the reference's menu rows, one per chapter, with the lilac band behind the row you point at and a real
+// screen from that time. Toolbox: the reference's two tilted comparison panels, mist and lilac, with the round
+// badge where they meet.
+
+const left = toolbox.filter((g) => ["Python", "Frontend", "Data", "Quality"].includes(g.group));
+const right = toolbox.filter((g) => !["Python", "Frontend", "Data", "Quality"].includes(g.group));
+
+function Panel({ groups, tone, side }: { groups: typeof toolbox; tone: "mist" | "lilac"; side: "l" | "r" }) {
+  return (
+    <div
+      data-reveal={side === "l" ? "tilt-l" : "tilt-r"}
+      className={`${tone === "mist" ? "tile-mist md:[--rot:-1.6deg]" : "tile-lilac"} tilt flex flex-col rounded-[8px] p-5 md:p-8`}
+    >
+      <span className="label-ink font-semibold">{side === "l" ? "The code" : "What it runs on"}</span>
+      <dl className="mt-4 flex flex-1 flex-col">
+        {groups.map((g) => (
+          <div key={g.group} className="flex flex-1 flex-col justify-center border-t border-[var(--hair-ink)] py-4">
+            <dt className="display text-[20px] md:text-[22px] tracking-[-0.02em]">{g.group}</dt>
+            <dd className="mt-1.5 text-[14px] md:text-[15px] leading-relaxed text-[var(--ink-muted)]">{g.items.join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 export default function Story() {
   return (
-    <section id="story" className="wrap scroll-mt-20 pb-24 md:pb-36">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[var(--line-strong)] pt-5">
-        <h2 data-reveal="big" className="display text-[22vw] md:text-[12vw] xl:text-[172px]">My story</h2>
-        <span className="tag md:pb-4">(2021 to now)</span>
+    <section id="story" className="wrap scroll-mt-16 pt-24 md:pt-32">
+      <div className="h-row">
+        <h2 className="h-sec">My story</h2>
+        <span className="label">2021 to now</span>
+      </div>
+      <div className="frame p-2 md:p-3">
+        <ol className="bars">
+          {story.map((r, i) => (
+            <li
+              key={r.title}
+              data-first={i === 0 ? "" : undefined}
+              tabIndex={0}
+              className="bar-row grid grid-cols-[1fr_auto] md:grid-cols-12 items-center gap-x-4 gap-y-2 rounded-[4px] border-t border-[var(--hair)] px-3 py-4 md:px-4 md:py-5 text-[var(--pale)] outline-none"
+            >
+              <span className="text-[13px] text-[var(--pale-2)] md:col-span-2">{r.when}</span>
+              <span className="row-start-1 col-start-2 md:row-auto md:col-start-auto md:col-span-2 md:order-last md:justify-self-end">
+                <span className="relative block aspect-[16/10] w-[104px] md:w-[180px] overflow-hidden rounded-[4px] ring-1 ring-white/10">
+                  {r.thumb ? (
+                    <Image src={r.thumb} alt="" fill sizes="180px" className="object-cover object-left-top" />
+                  ) : (
+                    <span className="tile flex h-full w-full items-end p-2.5">
+                      <span className="display text-[15px] md:text-[18px] leading-[1] tracking-[-0.02em]">{r.poster}</span>
+                    </span>
+                  )}
+                </span>
+              </span>
+              <h3 className="col-span-2 md:col-span-3 display text-[22px] md:text-[24px] leading-[1.1] tracking-[-0.02em]">{r.title}</h3>
+              <p className="col-span-2 md:col-span-5 text-[15px] leading-relaxed">{r.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol className="mt-10 md:mt-14">
-        {story.map((r, i) => (
-          <li key={r.title} data-reveal="slide" className="grid grid-cols-[56px_1fr] md:grid-cols-12 gap-x-4 gap-y-3 border-t border-[var(--line)] py-6 md:py-8">
-            <span className="display text-[44px] md:text-[64px] leading-[0.85] md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-            <div className="md:col-span-3">
-              <h3 className="text-[16px] font-semibold">{r.title}</h3>
-              <p className="mt-1 text-[12px] text-[var(--muted-2)]">{r.when}</p>
-            </div>
-            <p className="col-start-2 md:col-start-auto md:col-span-5 text-[14px] leading-relaxed text-[var(--muted)]">{r.text}</p>
-            <div className="col-start-2 md:col-start-auto md:col-span-3 md:justify-self-end">
-              <div className="relative aspect-[16/10] w-[200px] md:w-[240px] overflow-hidden rounded-[3px]">
-                {r.thumb ? (
-                  <Image src={r.thumb} alt="" fill sizes="240px" className="object-cover object-left-top" />
-                ) : (
-                  <div className="ink-field flex h-full w-full items-end p-3">
-                    <span className="display text-[28px] leading-[0.9]">{r.poster}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-
       {/* toolbox */}
-      <div className="mt-24 md:mt-32 border-t border-[var(--line-strong)] pt-5">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 data-reveal="big" className="display text-[18vw] md:text-[8vw] xl:text-[116px]">Toolbox</h2>
-          <span className="tag md:pb-3">(what I ship with)</span>
+      <div className="pt-24 md:pt-32">
+        <div className="h-row">
+          <h2 className="h-sec">Toolbox</h2>
+          <p className="label">What I ship with</p>
         </div>
-        <dl className="mt-8">
-          {toolbox.map((g) => (
-            <div key={g.group} className="relative grid gap-2 py-4 md:grid-cols-12 md:items-baseline">
-              <span data-reveal="line" className="absolute inset-x-0 top-0 h-px bg-[var(--line)]" />
-              <dt className="display text-[28px] md:text-[36px] md:col-span-3">{g.group}</dt>
-              <dd className="md:col-span-9 text-[15px] md:text-[17px] leading-relaxed">
-                {g.items.map((it, k) => (
-                  <span key={it}>
-                    <span className="whitespace-nowrap">{it}</span>
-                    {k < g.items.length - 1 && (
-                      <>
-                        {" "}
-                        <span className="mx-1 text-[var(--orange)]">/</span>{" "}
-                      </>
-                    )}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="frame relative grid gap-3 p-3 md:grid-cols-2 md:gap-4 md:p-8">
+          <Panel groups={left} tone="mist" side="l" />
+          <Panel groups={right} tone="lilac" side="r" />
+          {/* the badge where the two panels meet */}
+          <div className="pointer-events-none absolute left-1/2 top-12 hidden md:flex h-24 w-24 -translate-x-1/2 flex-col items-center justify-center rounded-full bg-[var(--night)] text-center ring-4 ring-[var(--night-2)]">
+            <Mark className="h-8 w-8" />
+            <span className="mt-1.5 text-[10px] font-medium text-[var(--pale-2)]">{toolbox.length} groups</span>
+          </div>
+        </div>
       </div>
     </section>
   );

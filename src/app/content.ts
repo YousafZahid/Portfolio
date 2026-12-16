@@ -78,19 +78,18 @@ export const spreads: Spread[] = [
   {
     slug: "8x-scout",
     title: "8x Scout",
-    line: "A referral platform for 8x's pilot in Türkiye",
+    line: "A 3-week cohort for people with a network",
     role: "Main developer",
     client: "8x",
     stack: "Next.js, Prisma, PostgreSQL",
     image: "/projects/8x-scout/main.png",
-    big: { value: "2", label: "Languages, English and Turkish, across the whole product" },
-    second: { value: "4", label: "Career levels for scouts, with an onboarding academy" },
-    brief: ["Students refer brands to 8x and earn commission when a deal closes. ", "Every payout traces back to a link, a code or a human decision", ", so the right scout gets paid."],
+    big: { value: "3 wks", label: "One cohort: introduce brands you know to 8x, and earn when the deal is won" },
+    brief: ["8x Scout is a 3-week cohort for people with a network. ", "Introduce brands you know to 8x. When we win the deal, you earn.", " The best scouts get hired."],
     built: [
       "Referral links and codes, with click tracking that ignores link-preview bots",
+      "A deal pipeline that creates commissions when a deal is won",
       "A commission ledger: pending, approved, payable, paid",
       "A role-based admin console with a full audit log",
-      "English and Turkish through next-intl",
     ],
   },
   {

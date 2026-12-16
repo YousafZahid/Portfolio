@@ -101,17 +101,15 @@ export const projects: Project[] = [
   {
     title: "8x Scout",
     category: "SaaS Product",
-    description: "Referral platform for 8x, the creator network behind organic video for consumer brands. Students and new graduates in Türkiye become \"scouts\": they refer brands, get them to book a call with 8x, and earn commission when the deal closes. Tracking who brought in which brand honestly is the whole job, so the right scout gets paid.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Supabase Auth", "TanStack Query", "next-intl"],
+    description: "8x Scout is a 3-week cohort for people with a network. Introduce brands you know to 8x. When we win the deal, you earn. The best scouts get hired. I built the platform behind it: who brought in which brand, the deals, and the commissions, so the right scout gets paid.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Supabase Auth", "TanStack Query"],
     features: [
       "Personal referral link and code, with click tracking that ignores link-preview bots",
       "Brand submissions reviewed by 8x before they become a scout's lead",
       "Strict link-or-code attribution, with a human review queue for anything unclear",
       "Deal pipeline (booked, held, won/lost) that creates commissions automatically",
       "Commission ledger (pending, approved, payable, paid) and a scout wallet",
-      "Four-level career path with onboarding academy and leaderboard",
-      "Role-based admin console with a full audit log",
-      "Bilingual interface in English and Turkish"
+      "Role-based admin console with a full audit log"
     ],
     gradient: "from-orange-500/20 to-rose-500/20",
     borderColor: "border-orange-500/50",
@@ -122,14 +120,14 @@ export const projects: Project[] = [
     galleryCount: 3,
     caseStudy: {
       overview:
-        "A referral platform for an 8x Social pilot in Türkiye that tracks which scout brought in which brand, so the right person gets paid.",
+        "8x Scout is a 3-week cohort for people with a network. Introduce brands you know to 8x. When we win the deal, you earn. The best scouts get hired.",
       problem:
-        "8x wanted outside referrers to source brands, but attribution that guesses will eventually pay the wrong person and cost the scouts' trust.",
+        "8x wanted people with a network to introduce brands, but attribution that guesses will eventually pay the wrong person and cost the scouts' trust.",
       build: [
         "Multi-file Prisma schema split by domain (identity, claims, bookings, money, onboarding, authz, ops) with CI-generated migrations.",
         "Link-or-code attribution with bot-filtered click tracking, replacing weaker matching (email domain, saved contacts) with a human review queue.",
         "A commission state machine (pending, approved, payable, paid) triggered when a deal is marked won, with every admin change written to the audit log.",
-        "Custom RBAC on top of Supabase Auth, staff invites, scheduled cron jobs, and English/Turkish localisation through next-intl.",
+        "Custom RBAC on top of Supabase Auth, staff invites and scheduled cron jobs.",
       ],
       impact:
         "A documented pilot platform where every payout can be traced back to a link, a code, or a human decision.",
