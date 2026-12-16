@@ -5,24 +5,24 @@ import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-azure-three-42.vercel.app"),
-  title: "Yousaf Zahid — Full Stack Developer",
+  title: "Yousaf Zahid | Full Stack Python Developer",
   description:
-    "Full Stack Developer building production SaaS platforms, AI-integrated systems, and data-intensive applications with Next.js, React, Node.js, and Python/Django.",
+    "Full stack developer. Sole developer of four products, lead developer on a translation platform that tripled its revenue, about 4,000 commits across 15+ products. Python (Django, FastAPI) and React/Next.js.",
   keywords:
     "Full Stack Developer, Next.js, React, Node.js, Python, Django, FastAPI, SaaS, AI, Pakistan, Yousaf Zahid",
   openGraph: {
-    title: "Yousaf Zahid — Full Stack Developer",
+    title: "Yousaf Zahid | Full Stack Python Developer",
     description:
-      "I build production SaaS platforms, AI-integrated systems, and data-intensive applications.",
+      "Sole developer of four products. About 4,000 commits across 15+ products in 2+ years.",
     url: "/",
     siteName: "Yousaf Zahid",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yousaf Zahid — Full Stack Developer",
+    title: "Yousaf Zahid | Full Stack Python Developer",
     description:
-      "I build production SaaS platforms, AI-integrated systems, and data-intensive applications.",
+      "Sole developer of four products. About 4,000 commits across 15+ products in 2+ years.",
   },
 };
 

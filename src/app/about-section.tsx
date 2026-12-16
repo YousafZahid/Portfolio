@@ -4,24 +4,24 @@ import { motion } from "framer-motion";
 
 const highlights = [
   {
-    title: "End-to-end delivery",
+    title: "Products on my own",
     description:
-      "From database and API design to responsive frontends and cloud deployment, I own features from start to finish.",
+      "Sole developer of HullaWave, Kahlo, ilmVault for Institutions and Rislix. I own the database, the API, the UI and the deploy.",
   },
   {
-    title: "SaaS at scale",
+    title: "Payments and data",
     description:
-      "Built multi-service SaaS platforms with subscriptions, payments, and data pipelines handling millions of records.",
+      "Stripe, Paddle, SafePay and Dodo billing in several currencies, and a 9.5M-profile data platform on PostgreSQL.",
   },
   {
-    title: "AI integration",
+    title: "AI in production",
     description:
-      "Integrated LLMs (OpenAI, Groq) and vision APIs into production for data extraction, automation, and AI features.",
+      "Clip planning, narrated video, document translation, study agents and lead scoring, on OpenAI, Claude, Gemini and Groq.",
   },
   {
     title: "AI-assisted workflow",
     description:
-      "I build with Claude Code, Codex, and Cursor daily, planning architecture first and shipping fast without dropping quality.",
+      "I build with Claude Code and coding agents every day. About 4,000 commits in 2+ years.",
   },
 ];
 
@@ -39,13 +39,13 @@ export default function AboutSection() {
           className="lg:col-span-2"
         >
           <p className="text-lg text-[var(--text)] leading-relaxed">
-            I&apos;m a full-stack developer with a year of hands-on experience building and shipping
-            production software.
+            I&apos;m a full stack developer with 2+ years of building and running production
+            software for remote clients.
           </p>
           <p className="mt-4 text-[var(--muted)] leading-relaxed">
-            I&apos;ve built a multi-service real-estate marketplace, a platform handling 9.5M+
-            records, and AI-integrated products across real estate, e-commerce, and fintech. I care
-            about clean architecture, performance, and getting real things shipped.
+            I build AI video apps, a translation platform, a compliance platform, learning tools and
+            lead engines. Before that I built a real-estate marketplace and a 9.5M-profile data
+            platform. I care about shipping things that work and keep working.
           </p>
         </motion.div>
 

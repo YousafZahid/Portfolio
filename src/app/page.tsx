@@ -8,12 +8,13 @@ import ExperienceSection from "./experience-section";
 import EducationSection from "./education-section";
 import ServicesSection from "./services-section";
 
-const stack = ["Next.js", "React", "TypeScript", "Node.js", "Python / Django", "FastAPI", "PostgreSQL", "AWS / GCP"];
+const stack = ["Python", "Django", "FastAPI", "React", "Next.js", "TypeScript", "PostgreSQL", "AWS / GCP", "Docker"];
 
 const stats = [
-  { value: "5+", label: "Products shipped to production" },
-  { value: "9.5M+", label: "Records handled at scale" },
-  { value: "1 yr", label: "Full-stack experience" },
+  { value: "2+ yrs", label: "Shipping production software" },
+  { value: "~4,000", label: "Commits" },
+  { value: "15+", label: "Products worked on" },
+  { value: "4", label: "Products as sole developer" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -61,10 +62,10 @@ export default function Home() {
           transition={{ duration: 0.7, delay: 0.2, ease }}
           className="mt-8 max-w-2xl text-lg text-[var(--muted)] leading-relaxed"
         >
-          I&apos;m Yousaf Zahid, a full-stack developer who ships SaaS platforms, AI-integrated
-          systems, and data-intensive applications. I work across Next.js, Node.js, and
-          Python/Django, and I use AI tools like Claude Code and Cursor to move fast without
-          dropping quality.
+          I&apos;m Yousaf Zahid. I have been the sole developer of four products, including two AI
+          video apps, and the lead developer on a translation platform whose revenue grew 3x while
+          I led it. I work in Python (Django, FastAPI) and React/Next.js, and I take features from
+          the database to production.
         </motion.p>
 
         <motion.div
@@ -115,7 +116,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6, ease }}
-          className="mt-16 grid grid-cols-3 gap-4 max-w-2xl border-t border-[var(--border)] pt-8"
+          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 max-w-3xl border-t border-[var(--border)] pt-8"
         >
           {stats.map((s) => (
             <div key={s.label}>

@@ -3,13 +3,15 @@ import Section from "./components/Section";
 import { motion } from "framer-motion";
 
 const skillGroups = [
-  { title: "Languages", skills: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  { title: "Languages", skills: ["Python", "TypeScript", "JavaScript", "SQL", "PHP"] },
   { title: "Frontend", skills: ["React", "Next.js", "React Native (Expo)", "Tailwind CSS"] },
-  { title: "Backend", skills: ["Node.js", "Django (DRF)", "FastAPI", "Flask", "REST APIs", "WebSockets"] },
-  { title: "Databases", skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase", "TimescaleDB"] },
-  { title: "Cloud & DevOps", skills: ["AWS", "GCP", "Docker", "Railway", "Vercel", "Nginx", "CI/CD", "Git"] },
-  { title: "AI & Integrations", skills: ["OpenAI", "Groq", "Google Vision", "Stripe", "Telnyx", "DocuSeal"] },
-  { title: "AI Dev Tools", skills: ["Claude Code", "Codex", "Cursor", "GitHub Copilot"] },
+  { title: "Backend", skills: ["Django (DRF)", "FastAPI", "Flask", "Node.js", "REST APIs", "WebSockets", "Background workers"] },
+  { title: "Databases", skills: ["PostgreSQL", "MySQL / MariaDB", "TimescaleDB", "MongoDB", "Redis", "Supabase", "Prisma", "Drizzle"] },
+  { title: "Cloud & DevOps", skills: ["AWS", "GCP", "Docker", "GitHub Actions", "Vercel", "Railway", "Nginx", "Linux"] },
+  { title: "AI", skills: ["OpenAI", "Claude", "Gemini", "Groq", "Deepgram", "ElevenLabs", "Google Vision", "LLM agents", "OCR"] },
+  { title: "Integrations", skills: ["Stripe", "Paddle", "SafePay", "Telnyx", "LiveKit", "YouTube, TikTok and Instagram APIs"] },
+  { title: "Testing & monitoring", skills: ["Unit tests", "Playwright", "Sentry", "PostHog"] },
+  { title: "AI dev tools", skills: ["Claude Code", "Codex", "Cursor"] },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;

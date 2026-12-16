@@ -20,13 +20,235 @@ export interface Project {
   image?: string;
   galleryCount?: number;
   caseStudy?: CaseStudy;
+  /** Drawn in code until a real screenshot exists. */
+  placeholder?: "clips" | "storyboard";
 }
 
 export const projects: Project[] = [
   {
+    title: "HullaWave",
+    category: "AI video SaaS",
+    description: "Turns Twitch, Kick and YouTube streams into short clips by finding the moments where chat spikes. Creators drop in a long VOD and get clips they can edit and post to Instagram and TikTok.",
+    technologies: ["Video processing workers", "ffmpeg", "AI clip planning", "Stripe", "Dodo Payments", "PostHog", "Instagram and TikTok APIs"],
+    features: [
+      "Intake for long VODs from Twitch, Kick and YouTube",
+      "AI clip planning from chat activity",
+      "Clip editor and creator kits",
+      "Posting to Instagram and TikTok",
+      "Stripe and Dodo billing in several currencies, with credits and refunds",
+      "Admin with funnel and failure charts"
+    ],
+    gradient: "from-fuchsia-500/20 to-violet-500/20",
+    borderColor: "border-fuchsia-500/50",
+    url: null,
+    featured: true,
+    slug: "hullawave",
+    placeholder: "clips",
+    caseStudy: {
+      overview:
+        "A SaaS for streamers that turns a long stream into short clips ready for social media. Built for 8x.",
+      problem:
+        "The best moments of a stream are buried in hours of footage. Cutting them by hand takes longer than the stream itself.",
+      build: [
+        "Video processing workers that take in long VODs from Twitch, Kick and YouTube.",
+        "AI clip planning that finds the moments where chat spikes, and a clip editor to adjust the cut.",
+        "Creator kits and posting straight to Instagram and TikTok.",
+        "Stripe and Dodo billing in several currencies, with credits and refunds.",
+        "Translated legal pages, consent-aware PostHog analytics and an admin dashboard with funnel and failure charts.",
+      ],
+      impact:
+        "A complete product from upload to posted clip, with billing and an admin to run it.",
+      role: "Sole developer: video workers, clip editor, social posting, billing and admin.",
+    }
+  },
+  {
+    title: "Kahlo",
+    category: "AI video SaaS",
+    description: "Turns an idea into a narrated, animated video. I took over the product and rebuilt the landing page, the create flow and the customer portal.",
+    technologies: ["AI video generation", "Multi-voice narration", "Billing and refunds", "Feature flags"],
+    features: [
+      "Rebuilt landing page, create flow and customer portal",
+      "Multi-voice narration",
+      "Billing kill switch and refund clawback",
+      "Feature-flag admin",
+      "Platform security hardening"
+    ],
+    gradient: "from-amber-500/20 to-rose-500/20",
+    borderColor: "border-amber-500/50",
+    url: null,
+    featured: true,
+    slug: "kahlo",
+    placeholder: "storyboard",
+    caseStudy: {
+      overview:
+        "An 8x product that turns a written idea into a narrated, animated video.",
+      problem:
+        "The product worked, but the landing page, create flow and portal needed rebuilding, and billing and security needed tightening.",
+      build: [
+        "Rebuilt the landing page, the create flow and the customer portal.",
+        "Added multi-voice narration.",
+        "Added a billing kill switch and refund clawback.",
+        "Built a feature-flag admin.",
+        "Fixed security issues across the platform.",
+      ],
+      impact:
+        "The product now runs on a rebuilt front end, with safer billing and security fixes in place.",
+      role: "Sole developer since December 2026.",
+    }
+  },
+  {
+    title: "TransWord",
+    category: "SaaS Product",
+    description: "AI translation for documents, audio and video in 100+ languages. I am the lead developer; revenue grew 3x over the period I led development.",
+    technologies: ["Python", "Django", "Next.js", "TypeScript", "OpenAI", "ElevenLabs", "SafePay", "Paddle", "AWS", "GCP"],
+    features: [
+      "PDF, Word and PowerPoint translation that keeps the layout, tables and right-to-left text",
+      "OCR for scanned pages",
+      "PDF Studio: an in-browser PDF editor with AI editing and redaction",
+      "Video dubbing with speaker detection and batch uploads",
+      "Credit-based billing with SafePay and Paddle"
+    ],
+    gradient: "from-teal-500/20 to-cyan-500/20",
+    borderColor: "border-teal-500/50",
+    url: "https://transword.ai/home",
+    featured: true,
+    slug: "transword",
+    image: "/projects/transword/main.png",
+    galleryCount: 3,
+    caseStudy: {
+      overview:
+        "An AI translation platform that converts text, PDFs, images, audio, and video across 100+ languages, built on a Django REST Framework backend with a Next.js frontend.",
+      problem:
+        "Free translators fail on real documents and media. People need accurate translation of certificates, statements, and audio or video, not just single sentences.",
+      build: [
+        "PDF, Word and PowerPoint translation in Python that keeps the original layout, tables and right-to-left text, plus OCR for scanned pages.",
+        "PDF Studio, an in-browser PDF editor with AI editing, ask-this-page, redaction and page tools.",
+        "Video dubbing with speaker detection (ElevenLabs) and batch uploads.",
+        "Credit-based billing with SafePay and Paddle, metered to the second.",
+      ],
+      impact:
+        "Revenue grew 3x over the period I led development.",
+      role: "Lead developer across the Django backend and Next.js frontend.",
+    }
+  },
+  {
+    title: "ilmVault for Institutions",
+    category: "EdTech / AI SaaS",
+    description: "Institutional version of the ilmVault AI reading coach for schools, universities, and training organisations. Each institution gets its own workspace with admin, teacher, and student roles. Students \"think first\" on assigned reading, the AI coaches and scores their reasoning across five lenses, and teachers review the evidence and build a Thinking Profile for each student.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth", "Vercel AI SDK", "Gemini / Claude / OpenAI", "Cloudflare R2"],
+    features: [
+      "Multi-tenant workspaces with super-admin, school admin, teacher, and student dashboards",
+      "Email invites, class groups, and subjects",
+      "Think First assignments built from 11 thinking techniques, with AI-generated questions",
+      "Understanding Checks with a secure fullscreen mode that logs integrity events",
+      "AI coach grounded in the assigned book, scoring answers 0-4 on five lenses",
+      "Teacher review queue with follow-ups, revision requests, and AI Understanding Reports",
+      "Guided learning paths: diagnostic, milestones, then assessments",
+      "Built-in PDF/EPUB reader with highlights and per-subject \"Ask\" chat"
+    ],
+    gradient: "from-emerald-500/20 to-green-500/20",
+    borderColor: "border-emerald-500/50",
+    url: "https://institute.ilmvault.ai",
+    featured: true,
+    slug: "ilmvault",
+    image: "/projects/ilmvault/main.png",
+    galleryCount: 2,
+    caseStudy: {
+      overview:
+        "A multi-tenant, institution-facing version of the ilmVault AI reading coach, letting schools run classes, assignments, and evidence-based assessment of student thinking on the same coaching engine.",
+      problem:
+        "In an AI-rich classroom a polished assignment says little. Schools need students to show real understanding of what they read, and teachers need structured, reviewable evidence rather than a general chatbot.",
+      build: [
+        "A tenancy and role layer (institution memberships, admin/teacher/student checks) that sits outside the existing coaching engine instead of forking it.",
+        "Roughly 100 Postgres tables across 10 Drizzle schema modules: institutions, subject vaults, assignments, guided learning, reading coach, reader, invitations, and AI.",
+        "A Thinking Assignments system: 11 techniques with per-technique Zod schemas, AI question generation with validation and repair, an AI job queue, and secure fullscreen checks.",
+        "A model registry across four AI providers, RAG retrieval grounded in the book text, answer guardrails, and speech-to-text for spoken answers.",
+      ],
+      impact:
+        "Live at institute.ilmvault.ai, giving teachers rubric-scored evidence of how each student reasons about assigned reading.",
+      role: "Sole developer from the first commit: architecture, schema, AI pipeline, full-stack build and deployment.",
+    }
+  },
+  {
+    title: "Rislix GRC (R-Trax)",
+    category: "Compliance SaaS",
+    description: "Multi-tenant governance, risk, and compliance portal that Rislix uses to track its customers against frameworks such as ISO 27001, SOC 2, PCI DSS, and ISO 9001. Built by forking the source-available Fair TPRM platform, then rebranding and extending it with per-organisation tenancy, a client-specified RBAC model, a redesigned UI, and a threat-intelligence module, deployed on AWS.",
+    technologies: ["PHP 8", "MariaDB", "Apache + ModSecurity", "Docker", "AWS EC2", "Nginx", "Cloudflare", "GitHub Actions"],
+    features: [
+      "Separate database per customer organisation, with provisioning and decommission scripts",
+      "7-role RBAC built from the client's role-by-page matrix",
+      "Departments with per-record \"read assigned\" visibility scoping",
+      "Evidence library with review workflow and assigned reviewers",
+      "3x3 risk register with heatmap and residual scoring",
+      "Per-organisation branding, colours, and module toggles",
+      "In-app and email notifications, plus magic-link sign-in",
+      "Threat intelligence: advisory feeds, leaked-password checks and supplier leak monitoring"
+    ],
+    gradient: "from-indigo-600/20 to-emerald-500/20",
+    borderColor: "border-indigo-500/50",
+    url: "https://rislix.com/trax/",
+    featured: true,
+    slug: "rislix",
+    image: "/projects/rislix/main.png",
+    galleryCount: 0,
+    caseStudy: {
+      overview:
+        "Rislix sells GRC services and needed a portal where each customer organisation tracks its own compliance. Rather than build from scratch, an existing GRC engine was adapted into a branded multi-tenant product.",
+      problem:
+        "Fair TPRM had a solid compliance engine but was single-tenant, centred on vendor risk, and had no role model matching how Rislix's clients work.",
+      build: [
+        "Chose one database per organisation over a tenant column, with provisioning, migrate-all, and decommission scripts around a central registry.",
+        "Implemented the client's 7-role RBAC matrix across 40+ SQL migrations, splitting \"read all\" from \"read assigned\", with shell test suites for RBAC and security.",
+        "Wrote a native multi-arch Dockerfile and tuned the stack to run on a small AWS instance behind Nginx and Cloudflare.",
+        "Added a redesigned UI kit, a 3x3 risk register, an evidence review workflow, notifications, magic links, and a threat-intel feed module.",
+      ],
+      impact:
+        "Live at rislix.com/trax, set up so each customer organisation can be onboarded independently.",
+      role: "Sole freelance developer. Forked and extended the Fair TPRM platform (whose core assessment engine is upstream), adding multi-tenancy, RBAC, the redesign, new modules, and the AWS deployment.",
+    }
+  },
+  {
+    title: "8x Signals",
+    category: "Internal Tool / Lead Intelligence",
+    description: "Lead engine that finds companies showing buying intent (LinkedIn posts, Meta ads, App Store reviews, job posts, Reddit and X) and turns them into a deduplicated lead pool for each 8x product. Sales reps claim, qualify, and hand leads over to the 8x CRM from a keyboard-driven web app or from an AI client over MCP.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Groq LLMs", "MCP + OAuth (jose)", "Vercel Cron"],
+    features: [
+      "Intent signals per product: UGC need, Meta ads, hiring, product friction, announcements",
+      "Staged pipeline: fetch, free rule filters, one cheap AI read, route, enrich, dedupe",
+      "Cross-product cascade: one company, keyed on domain, can be a lead for several products",
+      "App-review signal only fires when 3+ distinct reviews raise the same complaint",
+      "Website analyzer that grades a company's site and turns its flaws into a pitch opener",
+      "Claim/release, statuses, not-a-fit reasons, notes, and CRM handover checks",
+      "Keyboard-first lead queue with filters by ICP, signal, route, country, and product",
+      "MCP server with per-person OAuth: search, read, and claim leads from an AI client"
+    ],
+    gradient: "from-slate-500/20 to-gray-500/20",
+    borderColor: "border-slate-400/50",
+    url: null,
+    featured: true,
+    slug: "8x-signals",
+    image: "/projects/8x-signals/main.png",
+    galleryCount: 2,
+    caseStudy: {
+      overview:
+        "A standalone app that sources and qualifies intent-based leads for six 8x products and feeds them to the 8x Global CRM.",
+      problem:
+        "The CRM did no sourcing of its own and signal alerts were scattered across Slack. Sales needed one place to find, qualify, and route buyers for each product.",
+      build: [
+        "A staged pipeline (plan, search, classify, extract, enrich, route, backfill, hand over) where only fetch and enrich cost credits, with per-step cost tracked.",
+        "Groq model calls, logged to an ai_usage table, that extract company, country, and buying intent after free rule filters remove the noise.",
+        "A domain-keyed company model so one company can be a lead in several products while staying a single row, with dedupe per company per product.",
+        "An MCP server where the app is its own OAuth authorization server, so every AI-client call is tied to one person.",
+      ],
+      impact:
+        "Gives the sales team one deduplicated lead pool per product, sourced on a schedule and reachable from the web UI or an AI client.",
+      role: "Built most of it: scrapers, pipeline, UI and MCP server.",
+    }
+  },
+  {
     title: "Deelmap",
     category: "SaaS Product",
-    description: "Enterprise-grade real estate email processing and property extraction platform with AI-powered data extraction, automated listing management, and comprehensive property marketplace. Designed for real estate professionals to automatically process and organize property listings from email communications.",
+    description: "A wholesale real-estate marketplace with a buyer portal, seller app, admin panel and React Native app, deployed as 5+ services with CI/CD. AI reads incoming emails and texts and turns them into listings.",
     technologies: ["Next.js", "TypeScript", "React", "Supabase", "Cloudflare Workers", "AI APIs (Groq/OpenAI)", "DigitalOcean Spaces", "NextAuth"],
     features: [
       "Automated email processing via Cloudflare Email Routing",
@@ -59,43 +281,7 @@ export const projects: Project[] = [
       ],
       impact:
         "A single platform that fills itself with deals automatically and lets buyers discover, negotiate, sign, and pay end to end.",
-      role: "Full-stack developer across web, mobile, backend services, and AI pipelines.",
-    }
-  },
-  {
-    title: "TransWord",
-    category: "SaaS Product",
-    description: "AI-powered translation platform that breaks language barriers by translating text, PDFs, images, audio, and video across 100+ languages. Unified interface enabling seamless multilingual communication for individuals and businesses worldwide.",
-    technologies: ["Next.js", "TypeScript", "React", "Django", "Python", "OpenAI API", "YouTube Data API"],
-    features: [
-      "Unified multi-format translation platform (text, documents, media, video)",
-      "100+ language coverage enabling global accessibility",
-      "Real-time video processing with intelligent caption extraction",
-      "Advanced customization options (style, context, audience)",
-      "Scalable subscription model with automated usage tracking",
-      "Robust error handling and fallback systems ensuring 99%+ uptime"
-    ],
-    gradient: "from-teal-500/20 to-cyan-500/20",
-    borderColor: "border-teal-500/50",
-    url: "https://transword.ai/home",
-    featured: true,
-    slug: "transword",
-    image: "/projects/transword/main.png",
-    galleryCount: 3,
-    caseStudy: {
-      overview:
-        "An AI translation platform that converts text, PDFs, images, audio, and video across 100+ languages, built on a Django REST Framework backend with a Next.js frontend.",
-      problem:
-        "Free translators fail on real documents and media. People need accurate translation of certificates, statements, and audio or video, not just single sentences.",
-      build: [
-        "Unified translation for text, PDFs, images (OCR), audio, and video, plus tools for transcription, summarizing, and rephrasing.",
-        "Realistic AI voice output and dubbing via ElevenLabs, with translation powered by OpenAI.",
-        "Subscription plans and add-ons with SafePay payments and automated usage tracking.",
-        "Django REST Framework backend on AWS EC2 with a Next.js frontend, deployed across AWS and GCP with Nginx and CI/CD.",
-      ],
-      impact:
-        "A production translation product handling real users and payments, with coverage across 100+ languages.",
-      role: "Full-stack developer: Django DRF backend, Next.js frontend, and AI integrations.",
+      role: "Full stack developer at Airosofts: web, mobile, backend services and AI pipelines.",
     }
   },
   {
@@ -133,7 +319,7 @@ export const projects: Project[] = [
       ],
       impact:
         "A documented pilot platform where every payout can be traced back to a link, a code, or a human decision.",
-      role: "Full-stack developer: data model, attribution logic, scout dashboard, and admin console.",
+      role: "Main developer: data model, attribution logic, scout dashboard and admin console.",
     }
   },
   {
@@ -171,160 +357,73 @@ export const projects: Project[] = [
       ],
       impact:
         "Managers can work bookings from the admin console or directly from Claude, and partners are kept informed by email at each stage.",
-      role: "Full-stack developer: partner portal, admin console, booking flow, integrations, and MCP server.",
+      role: "Built most of it: partner portal, admin console, booking flow, integrations and MCP server.",
     }
   },
   {
-    title: "8x Signals",
-    category: "Internal Tool / Lead Intelligence",
-    description: "Lead sourcing platform that finds companies showing buying intent (LinkedIn posts, Meta ads, App Store reviews, hiring and launches) and turns them into a deduplicated lead pool for each 8x product. Sales reps claim, qualify, and hand leads over to the 8x CRM from a keyboard-driven web app or from an AI client over MCP.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Groq LLMs", "MCP + OAuth (jose)", "Vercel Cron"],
+    title: "Meets",
+    category: "Video meetings",
+    description: "Self-hosted video meetings. Buying a plan sets up a server for that client automatically, and each meeting is recorded and turned into a transcript and minutes.",
+    technologies: ["Python", "Flask", "LiveKit", "Gemini", "Cloudflare R2", "Next.js", "Stripe"],
     features: [
-      "Intent signals per product: UGC need, Meta ads, hiring, product friction, announcements",
-      "Staged pipeline: fetch, free rule filters, one cheap AI read, route, enrich, dedupe",
-      "Cross-product cascade: one company, keyed on domain, can be a lead for several products",
-      "App-review signal only fires when 3+ distinct reviews raise the same complaint",
-      "Website analyzer that grades a company's site and turns its flaws into a pitch opener",
-      "Claim/release, statuses, not-a-fit reasons, notes, and CRM handover checks",
-      "Keyboard-first lead queue with filters by ICP, signal, route, country, and product",
-      "MCP server with per-person OAuth: search, read, and claim leads from an AI client"
+      "A server per client, set up automatically after purchase",
+      "Recordings per track, transcripts and AI minutes",
+      "Stripe checkout and usage billing per meeting hour"
     ],
-    gradient: "from-slate-500/20 to-gray-500/20",
-    borderColor: "border-slate-400/50",
+    gradient: "from-sky-500/20 to-indigo-500/20",
+    borderColor: "border-sky-500/50",
     url: null,
-    featured: true,
-    slug: "8x-signals",
-    image: "/projects/8x-signals/main.png",
-    galleryCount: 2,
-    caseStudy: {
-      overview:
-        "A standalone app that sources and qualifies intent-based leads for six 8x products and feeds them to the 8x Global CRM.",
-      problem:
-        "The CRM did no sourcing of its own and signal alerts were scattered across Slack. Sales needed one place to find, qualify, and route buyers for each product.",
-      build: [
-        "A staged pipeline (plan, search, classify, extract, enrich, route, backfill, hand over) where only fetch and enrich cost credits, with per-step cost tracked.",
-        "Groq model calls, logged to an ai_usage table, that extract company, country, and buying intent after free rule filters remove the noise.",
-        "A domain-keyed company model so one company can be a lead in several products while staying a single row, with dedupe per company per product.",
-        "An MCP server where the app is its own OAuth authorization server, so every AI-client call is tied to one person.",
-      ],
-      impact:
-        "Gives the sales team one deduplicated lead pool per product, sourced on a schedule and reachable from the web UI or an AI client.",
-      role: "Engineer on the project: scrapers, pipeline, UI, and MCP server, built against requirements from the sales lead.",
-    }
+    featured: false
   },
   {
-    title: "Rislix GRC (R-Trax)",
-    category: "Compliance SaaS",
-    description: "Multi-tenant governance, risk, and compliance portal that Rislix uses to track its customers against frameworks such as ISO 27001, SOC 2, PCI DSS, and ISO 9001. Built by forking the source-available Fair TPRM platform, then rebranding and extending it with per-organisation tenancy, a client-specified RBAC model, a redesigned UI, and a threat-intelligence module, deployed on AWS.",
-    technologies: ["PHP 8", "MariaDB", "Apache + ModSecurity", "Docker", "AWS EC2", "Nginx", "Cloudflare", "GitHub Actions"],
+    title: "ilmVault Thinking Agents",
+    category: "EdTech / AI",
+    description: "Twelve AI study tools inside ilmVault (mind maps, timelines, cause and effect and more) that check their answers against the source text.",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "LLM agents"],
     features: [
-      "Separate database per customer organisation, with provisioning and decommission scripts",
-      "7-role RBAC built from the client's role-by-page matrix",
-      "Departments with per-record \"read assigned\" visibility scoping",
-      "Evidence library with review workflow and assigned reviewers",
-      "3x3 risk register with heatmap and residual scoring",
-      "Per-organisation branding, colours, and module toggles",
-      "In-app and email notifications, plus magic-link sign-in",
-      "Threat intel module (CISA KEV, NVD, HIBP, email posture checks)"
-    ],
-    gradient: "from-indigo-600/20 to-emerald-500/20",
-    borderColor: "border-indigo-500/50",
-    url: "https://rislix.com/trax/",
-    featured: true,
-    slug: "rislix",
-    image: "/projects/rislix/main.png",
-    galleryCount: 0,
-    caseStudy: {
-      overview:
-        "Rislix sells GRC services and needed a portal where each customer organisation tracks its own compliance. Rather than build from scratch, an existing GRC engine was adapted into a branded multi-tenant product.",
-      problem:
-        "Fair TPRM had a solid compliance engine but was single-tenant, centred on vendor risk, and had no role model matching how Rislix's clients work.",
-      build: [
-        "Chose one database per organisation over a tenant column, with provisioning, migrate-all, and decommission scripts around a central registry.",
-        "Implemented the client's 7-role RBAC matrix across 40+ SQL migrations, splitting \"read all\" from \"read assigned\", with shell test suites for RBAC and security.",
-        "Wrote a native multi-arch Dockerfile and tuned the stack to run on a small AWS instance behind Nginx and Cloudflare.",
-        "Added a redesigned UI kit, a 3x3 risk register, an evidence review workflow, notifications, magic links, and a threat-intel feed module.",
-      ],
-      impact:
-        "Live at rislix.com/trax, set up so each customer organisation can be onboarded independently.",
-      role: "Sole freelance developer. Forked and extended the Fair TPRM platform (whose core assessment engine is upstream), adding multi-tenancy, RBAC, the redesign, new modules, and the AWS deployment.",
-    }
-  },
-  {
-    title: "ilmVault for Institutions",
-    category: "EdTech / AI SaaS",
-    description: "Institutional version of the ilmVault AI reading coach for schools, universities, and training organisations. Each institution gets its own workspace with admin, teacher, and student roles. Students \"think first\" on assigned reading, the AI coaches and scores their reasoning across five lenses, and teachers review the evidence and build a Thinking Profile for each student.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth", "Vercel AI SDK", "Gemini / Claude / OpenAI", "Cloudflare R2"],
-    features: [
-      "Multi-tenant workspaces with super-admin, school admin, teacher, and student dashboards",
-      "Email invites, class groups, and subjects",
-      "Think First assignments built from 11 thinking techniques, with AI-generated questions",
-      "Understanding Checks with a secure fullscreen mode that logs integrity events",
-      "AI coach grounded in the assigned book, scoring answers 0-4 on five lenses",
-      "Teacher review queue with follow-ups, revision requests, and AI Understanding Reports",
-      "Guided learning paths: diagnostic, milestones, then assessments",
-      "Built-in PDF/EPUB reader with highlights and per-subject \"Ask\" chat"
+      "12 AI study tools",
+      "Every claim checked against the source text",
+      "Thinkatoo, the in-app thinking coach"
     ],
     gradient: "from-emerald-500/20 to-green-500/20",
     borderColor: "border-emerald-500/50",
-    url: "https://institute.ilmvault.ai",
-    featured: true,
-    slug: "ilmvault",
-    image: "/projects/ilmvault/main.png",
-    galleryCount: 2,
-    caseStudy: {
-      overview:
-        "A multi-tenant, institution-facing version of the ilmVault AI reading coach, letting schools run classes, assignments, and evidence-based assessment of student thinking on the same coaching engine.",
-      problem:
-        "In an AI-rich classroom a polished assignment says little. Schools need students to show real understanding of what they read, and teachers need structured, reviewable evidence rather than a general chatbot.",
-      build: [
-        "A tenancy and role layer (institution memberships, admin/teacher/student checks) that sits outside the existing coaching engine instead of forking it.",
-        "Roughly 100 Postgres tables across 10 Drizzle schema modules: institutions, subject vaults, assignments, guided learning, reading coach, reader, invitations, and AI.",
-        "A Thinking Assignments system: 11 techniques with per-technique Zod schemas, AI question generation with validation and repair, an AI job queue, and secure fullscreen checks.",
-        "A model registry across four AI providers, RAG retrieval grounded in the book text, answer guardrails, and speech-to-text for spoken answers.",
-      ],
-      impact:
-        "Live at institute.ilmvault.ai for a 10-institution pilot, giving teachers rubric-scored evidence of how each student reasons about assigned reading.",
-      role: "Sole developer: architecture, schema design, AI pipeline, full-stack implementation, and deployment.",
-    }
+    url: null,
+    featured: false
   },
   {
-    title: "ScraperGlass",
-    category: "SaaS Product",
-    description: "Enterprise-grade Instagram data extraction and analysis platform with bulk operations, advanced filtering, and real-time tracking capabilities. Designed for scalability and multi-user support.",
-    technologies: ["Next.js", "TypeScript", "React", "Python", "Backend APIs"],
+    title: "8x Global",
+    category: "Internal sales platform",
+    description: "The 8x sales-ops platform. I worked on bringing the lead pipeline into the CRM: inbound lead routing, ICPs and hiring roundups.",
+    technologies: ["Next.js", "Supabase", "Prisma", "OpenAI"],
     features: [
-      "Bulk Instagram data extraction",
-      "Real-time tracking dashboard",
-      "Advanced filtering and search",
-      "Multi-user support with secure authentication",
-      "Automated data storage and processing"
+      "Lead pipeline inside the CRM",
+      "Inbound lead routing and ICPs",
+      "Hiring roundups"
+    ],
+    gradient: "from-zinc-500/20 to-neutral-500/20",
+    borderColor: "border-zinc-400/50",
+    url: null,
+    featured: false
+  },
+  {
+    title: "DataHighOnLikes",
+    category: "Data platform",
+    description: "An influencer data platform with 9.5M+ profiles (160GB+) in PostgreSQL and TimescaleDB, collected by parallel Python workers. Built at BitBash.",
+    technologies: ["Python", "PostgreSQL", "TimescaleDB", "Parallel workers"],
+    features: [
+      "9.5M+ profiles, 160GB+ of data",
+      "Parallel Python collection workers",
+      "Fault-tolerant pipelines"
     ],
     gradient: "from-blue-500/20 to-cyan-500/20",
     borderColor: "border-blue-500/50",
-    url: "https://www.scraperglass.com/",
-    featured: true,
-    slug: "scraperglass",
-    image: "/projects/scraperglass/main.png",
-    galleryCount: 1,
-    caseStudy: {
-      overview:
-        "An enterprise Instagram data extraction and analysis platform with bulk operations, advanced filtering, and real-time tracking.",
-      problem:
-        "Teams need large-scale social data for lead generation and market analysis, but manual collection does not scale.",
-      build: [
-        "Bulk Instagram data extraction with a real-time tracking dashboard.",
-        "Advanced filtering and search across large datasets.",
-        "Multi-user support with secure authentication and automated storage and processing.",
-      ],
-      impact: "Reliable, high-throughput data extraction that powers business intelligence.",
-      role: "Full-stack developer.",
-    }
+    url: null,
+    featured: false
   },
   {
     title: "Commerce Social",
     category: "SaaS Product",
-    description: "Comprehensive platform for TikTok Shop partners to register accounts and manage shop operations. Integrated with TikTok Shop APIs for complete business management.",
+    description: "FastAPI and React dashboards for TikTok Shop partners: finance analytics, inventory alerts and creator management. Built at BitBash.",
     technologies: ["FastAPI", "Python", "React", "JavaScript", "TikTok Shop APIs"],
     features: [
       "Shop registration and account management",
@@ -336,7 +435,7 @@ export const projects: Project[] = [
     gradient: "from-orange-500/20 to-red-500/20",
     borderColor: "border-orange-500/50",
     url: "https://dashboard.commercesocial.co/",
-    featured: true,
+    featured: false,
     slug: "commercesocial",
     image: "/projects/commercesocial/main.png",
     galleryCount: 0,
@@ -355,9 +454,42 @@ export const projects: Project[] = [
     }
   },
   {
+    title: "ScraperGlass",
+    category: "SaaS Product",
+    description: "Instagram data extraction and analysis with bulk jobs, filtering and a live tracking dashboard.",
+    technologies: ["Next.js", "TypeScript", "React", "Python", "Backend APIs"],
+    features: [
+      "Bulk Instagram data extraction",
+      "Real-time tracking dashboard",
+      "Advanced filtering and search",
+      "Multi-user support with secure authentication",
+      "Automated data storage and processing"
+    ],
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    borderColor: "border-blue-500/50",
+    url: "https://www.scraperglass.com/",
+    featured: false,
+    slug: "scraperglass",
+    image: "/projects/scraperglass/main.png",
+    galleryCount: 1,
+    caseStudy: {
+      overview:
+        "An enterprise Instagram data extraction and analysis platform with bulk operations, advanced filtering, and real-time tracking.",
+      problem:
+        "Teams need large-scale social data for lead generation and market analysis, but manual collection does not scale.",
+      build: [
+        "Bulk Instagram data extraction with a real-time tracking dashboard.",
+        "Advanced filtering and search across large datasets.",
+        "Multi-user support with secure authentication and automated storage and processing.",
+      ],
+      impact: "Reliable, high-throughput data extraction that powers business intelligence.",
+      role: "Full-stack developer.",
+    }
+  },
+  {
     title: "Fiscal - Smart Financial Freedom Advisor",
     category: "Full Stack Web Application",
-    description: "A comprehensive financial management platform providing researched and effective financial advice based on user's finances. Built with modern tech stack ensuring security and scalability.",
+    description: "A personal finance app that gives advice based on the user's own numbers. Django REST backend with a React frontend.",
     technologies: ["Python", "Django (DRF)", "React", "PostgreSQL", "JWT Authentication"],
     features: [
       "Personalized financial advice engine",
@@ -368,12 +500,12 @@ export const projects: Project[] = [
     gradient: "from-purple-500/20 to-pink-500/20",
     borderColor: "border-purple-500/50",
     url: null,
-    featured: true
+    featured: false
   },
   {
     title: "Stock Price Prediction Platform",
     category: "AI/ML Web Application",
-    description: "Advanced stock price prediction system using machine learning models. Provides next-day stock price forecasts with high accuracy using time series analysis.",
+    description: "Next-day stock price prediction with LSTM and linear regression models on time series data. A university project.",
     technologies: ["Flask", "Python", "LSTM", "Linear Regression", "Pandas", "AI/ML"],
     features: [
       "Next-day stock price prediction",
@@ -385,7 +517,7 @@ export const projects: Project[] = [
     gradient: "from-green-500/20 to-emerald-500/20",
     borderColor: "border-green-500/50",
     url: null,
-    featured: true
+    featured: false
   },
   {
     title: "SMS Ableman Tool (SMS Monday)",

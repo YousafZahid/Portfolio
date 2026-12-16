@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
+import ProjectPlaceholder from "./ProjectPlaceholder";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -57,6 +58,16 @@ export default function CaseStudyView({ project }: { project: Project }) {
             className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--border)] mt-10 bg-[#0a0a0c]"
           >
             <Image src={project.image} alt={project.title} fill sizes="900px" className="object-cover object-top" priority />
+          </motion.div>
+        )}
+        {!project.image && project.placeholder && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease }}
+            className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--border)] mt-10 bg-[#0a0a0c]"
+          >
+            <ProjectPlaceholder kind={project.placeholder} />
           </motion.div>
         )}
 

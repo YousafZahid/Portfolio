@@ -22,7 +22,7 @@ export default function ProjectsPage() {
           All Projects
         </h1>
         <p className="text-[var(--muted)] text-lg max-w-2xl mb-14">
-          A full list of things I&apos;ve built: SaaS products, web and mobile apps, and ML applications.
+          Client products, earlier jobs and university projects. Each card says what I did on it.
         </p>
 
         <div className="grid md:grid-cols-2 gap-5 items-stretch">

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { featuredProjects, type Project } from "./data/projects";
+import ProjectPlaceholder from "./components/ProjectPlaceholder";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -14,7 +15,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
   const CardInner = (
     <>
-      {project.image && (
+      {project.image ? (
         <div className="relative aspect-[16/10] bg-[#0a0a0c] overflow-hidden">
           <Image
             src={project.image}
@@ -24,7 +25,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-      )}
+      ) : project.placeholder ? (
+        <div className="relative aspect-[16/10] bg-[#0a0a0c] overflow-hidden">
+          <ProjectPlaceholder kind={project.placeholder} />
+        </div>
+      ) : null}
       <div className="p-7 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-4 mb-3">
           <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted-2)]">

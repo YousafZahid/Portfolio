@@ -5,11 +5,24 @@ import { motion } from "framer-motion";
 const experiences = [
   {
     title: "Full Stack Developer",
+    company: "Freelance",
+    period: "October 2024 – Present",
+    location: "Remote clients",
+    points: [
+      "TransWord: lead developer. Revenue grew 3x over the period I led development. Built layout-keeping PDF, Word and PowerPoint translation in Python, PDF Studio (an in-browser PDF editor with AI editing and redaction), video dubbing and SafePay and Paddle billing.",
+      "8x: sole developer of HullaWave, which turns Twitch, Kick and YouTube streams into short clips (video workers, clip editor, social posting, Stripe billing in several currencies, admin). Sole developer of Kahlo since December 2026, which turns an idea into a narrated, animated video.",
+      "8x: built most of 8x Signals (a lead engine that reads buying intent from LinkedIn, ads, app reviews, job posts, Reddit and X) and 8x Referral, main developer on 8x Scout, built Meets (self-hosted video meetings with a server per client) and worked on 8x Global.",
+      "ilmMind: sole developer of ilmVault for Institutions from the first commit. On ilmVault, built 12 AI study tools that check their answers against the source text.",
+      "Rislix: sole developer of the compliance platform for ISO 27001, SOC 2 and PCI DSS, including threat intelligence.",
+    ],
+  },
+  {
+    title: "Full Stack Developer",
     company: "Airosofts",
     period: "December 2025 – June 2026",
     location: "On-site · Lahore",
     points: [
-      "Building Deelmap, a wholesale real-estate marketplace ecosystem with a buyer portal, seller SaaS, admin portal, and a React Native (Expo) mobile app, on Next.js, React 19, TypeScript, and Supabase/PostgreSQL, shipped as 5+ services on Railway with CI/CD.",
+      "Built Deelmap, a wholesale real-estate marketplace with a buyer portal, seller SaaS, admin portal and a React Native (Expo) app on Next.js and Supabase, shipped as 5+ services on Railway with CI/CD.",
       "Engineered AI-driven deal-ingestion pipelines that read inbound email and SMS (Telnyx), extract structured data with Groq LLMs, and auto-select listing images with Google Vision, running on scheduled Railway cron workers.",
       "Integrated Stripe subscriptions, add-on purchases and Stripe Connect referral payouts, DocuSeal e-signature contracts, real-time messaging with offer negotiation, and a DSCR calculator with PDF export.",
       "Built real-time Google Maps with marker clustering and boundary filtering, role-based admin portals, and AI seller-outreach SMS campaigns (Airophone) powered by OpenAI and Groq.",
@@ -25,17 +38,6 @@ const experiences = [
       "Designed and shipped a data-intensive internal analytics platform on Django (DRF) and PostgreSQL, with normalized schemas, indexed queries across millions of rows, and async background workers that cut reporting latency.",
       "Built CommerceSocial (FastAPI + React) for TikTok Shop partners, integrating TikTok Shop APIs into real-time finance analytics, inventory alerts, and operational dashboards.",
       "Developed Insta-Scrapper (Next.js + TypeScript) with cron-based background jobs and concurrent processing for high-throughput data extraction.",
-    ],
-  },
-  {
-    title: "Freelance & Personal Projects",
-    company: "Independent",
-    period: "2024 – Present",
-    location: "Remote",
-    points: [
-      "Design and deliver SaaS applications and custom web platforms for international clients, owning architecture, backend, frontend, deployment, and maintenance.",
-      "Built Transword.ai, an AI translation platform on a Django REST Framework backend with a Next.js frontend, integrating OpenAI and ElevenLabs, deployed on AWS and GCP.",
-      "Built QuantMind, an explainable-AI portfolio advisor combining reinforcement learning over S&P 500 data with from-scratch Shapley explanations and backtesting.",
     ],
   },
   {
